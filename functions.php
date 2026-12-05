@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ANTHROPOS_VERSION', '5.67.0' );
+define( 'ANTHROPOS_VERSION', '6.0.0' );
 
 /**
  * Never serve a STALE full-page cache for the homepage.
@@ -51,6 +51,7 @@ require_once get_template_directory() . '/inc/consultation.php';
 require_once get_template_directory() . '/inc/diagrams.php';
 require_once get_template_directory() . '/inc/analytics.php';
 require_once get_template_directory() . '/inc/newsletter.php';
+require_once get_template_directory() . '/inc/redesign.php';
 
 /**
  * Stop WordPress from silently switching to the default theme if it ever thinks
@@ -157,8 +158,9 @@ function anthropos_logo_mark( $size = 34, $uid = 'a' ) {
 
 /** SVG favicon (data URI), the mark on a rounded dark tile so it reads on any browser tab. */
 function anthropos_favicon() {
-	if ( has_site_icon() ) { return; }
-	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#0F1626"/><g fill="none" stroke="#2FE3D2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 32 L30 76"/><path d="M50 32 L70 76"/><path d="M39 56 L61 56"/></g><circle cx="30" cy="77" r="7" fill="#2FE3D2"/><circle cx="70" cy="77" r="7" fill="#2FE3D2"/><circle cx="50" cy="56" r="5" fill="#8B7CFF"/><path d="M40 33 Q40 23.5 50 23.5 Q60 23.5 60 33 Z" fill="#FF5C8A"/><circle cx="50" cy="18" r="5.4" fill="#FF5C8A"/></svg>';
+	// the uploaded site icon still shows the previous logo, so the theme prints its own mark instead
+	remove_action( 'wp_head', 'wp_site_icon', 99 );
+	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0E1B3D"/><circle cx="50" cy="50" r="34" fill="none" stroke="#C9A24B" stroke-width="4"/><text x="50" y="67" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="#F7F4EC">A</text></svg>';
 	echo '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,' . rawurlencode( $svg ) . '">' . "\n";
 }
 add_action( 'wp_head', 'anthropos_favicon', 1 );
@@ -285,21 +287,15 @@ function anthropos_llms_txt() {
 	$name = wp_strip_all_tags( get_bloginfo( 'name' ) );
 
 	$out  = "# {$name}\n\n";
-	$out .= "> AI and n8n business automation: a website that converts, visibility that gets you found (SEO / AEO / GEO), and AI that answers and follows up every lead. Serving the US, UK and EU; EU-hosted.\n\n";
+	$out .= "> We build small businesses a private control room: a dashboard, AI agents and a database that run the repeat work while the owner stays in charge. Serving the US, UK and EU.\n\n";
 	$out .= "Anthropos Automation Service helps solo operators and small teams stop losing leads and time. We build a website plus connected automation on n8n, on your own accounts and tools, and hand it over 100% yours, no lock-in. Founded by Murtuja Hasan and Ahasanul Haque, who met and studied AI at the Technical University of Munich. The name \"Anthropos\" is Greek for \"human\": the automation serves the person.\n\n";
 
-	$out .= "## Services\n";
-	if ( function_exists( 'anthropos_segments' ) ) {
-		foreach ( anthropos_segments() as $slug => $seg ) {
-			$out .= "- [" . wp_strip_all_tags( $seg['title'] ) . "](" . home_url( '/services/' . $slug . '/' ) . ")\n";
-		}
-	}
-	if ( function_exists( 'anthropos_service_pages' ) ) {
-		foreach ( anthropos_service_pages() as $sslug => $sp ) {
-			$pg  = get_page_by_path( $sslug );
-			$url = $pg ? get_permalink( $pg ) : home_url( '/' . $sslug . '/' );
-			$out .= "- [" . wp_strip_all_tags( $sp['title'] ) . "](" . $url . ")\n";
-		}
+	$out .= "## Services and industries\n";
+	$rd   = anthropos_rd_data();
+	foreach ( $rd['routes'] as $rd_path => $rd_page ) {
+		$rd_title = isset( $rd_page['title'] ) ? (string) $rd_page['title'] : (string) $rd_path;
+		$rd_title = trim( str_replace( '| Anthropos Automation', '', $rd_title ) );
+		$out     .= "- [" . wp_strip_all_tags( $rd_title ) . "](" . home_url( '/' . $rd_path . '/' ) . ")\n";
 	}
 
 	$guides = get_posts( array(
@@ -492,7 +488,7 @@ function anthropos_schema_organization() {
 		'@type'       => 'Organization',
 		'name'        => get_bloginfo( 'name' ),
 		'url'         => home_url( '/' ),
-		'description' => 'AI and n8n business-automation studio: converting websites, AEO/GEO answer-engine visibility, and AI agents that capture, qualify and follow up every lead.',
+		'description' => 'We build small businesses a private control room: a dashboard, AI agents and a database that run the repeat work while the owner stays in charge.',
 	);
 	echo '<script type="application/ld+json">' . wp_json_encode( $data ) . '</script>' . "\n";
 }
@@ -509,7 +505,6 @@ function anthropos_resource_hints( $urls, $relation_type ) {
 	if ( 'preconnect' === $relation_type ) {
 		$urls[] = array( 'href' => 'https://fonts.googleapis.com', 'crossorigin' );
 		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
-		$urls[] = array( 'href' => 'https://cdnjs.cloudflare.com', 'crossorigin' );
 	}
 	return $urls;
 }
@@ -550,14 +545,25 @@ function anthropos_setup() {
 add_action( 'after_setup_theme', 'anthropos_setup' );
 
 function anthropos_assets() {
+	$dir = get_template_directory_uri();
 	wp_enqueue_style(
 		'anthropos-fonts',
-		'https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap',
+		'https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap',
 		array(), null
 	);
+	// the short form at the bottom of every page hands its answers to the consultation pop-up
+	wp_enqueue_script( 'anthropos-site', $dir . '/assets/js/aa-site.js', array(), ANTHROPOS_VERSION, true );
+	if ( anthropos_rd_is_new() ) {
+		// redrawn pages: their own stylesheet, the page runtime and the script of that page type
+		wp_enqueue_style( 'anthropos-kit', $dir . '/assets/css/aa-kit.css', array( 'anthropos-fonts' ), ANTHROPOS_VERSION );
+		wp_enqueue_style( 'anthropos-modal', $dir . '/assets/css/aa-modal.css', array( 'anthropos-kit' ), ANTHROPOS_VERSION );
+		wp_enqueue_script( 'anthropos-runtime', $dir . '/assets/js/aa-runtime.js', array(), ANTHROPOS_VERSION, true );
+		wp_enqueue_script( 'anthropos-page', $dir . '/assets/js/aa-tpl-' . anthropos_rd_template() . '.js', array( 'anthropos-runtime' ), ANTHROPOS_VERSION, true );
+		return;
+	}
+	// blog, guides, FAQ, about and legal pages: the theme stylesheet and its small script
 	wp_enqueue_style( 'anthropos-style', get_stylesheet_uri(), array( 'anthropos-fonts' ), ANTHROPOS_VERSION );
-	wp_enqueue_script( 'threejs', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', array(), 'r128', true );
-	wp_enqueue_script( 'anthropos-main', get_template_directory_uri() . '/assets/js/main.js', array( 'threejs' ), ANTHROPOS_VERSION, true );
+	wp_enqueue_script( 'anthropos-main', $dir . '/assets/js/main.js', array(), ANTHROPOS_VERSION, true );
 }
 add_action( 'wp_enqueue_scripts', 'anthropos_assets' );
 

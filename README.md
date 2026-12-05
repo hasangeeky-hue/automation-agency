@@ -1,4 +1,10 @@
-# automation-agency — Anthropos Automation OS (v5.7)
+# automation-agency: Anthropos Automation website (theme v6.0.0)
+
+> **v6.0.0 is the redesign.** What changed, where the previous site (v5.67.0) is kept and how to go
+> back to it: see [`docs/REDESIGN.md`](docs/REDESIGN.md). The description below is the previous
+> site and is kept for reference.
+
+## Previous site (v5.x)
 
 **The repository root is an installable WordPress theme** ("Anthropos Automation OS", currently v5.7.0).
 An early static prototype and a legacy content-import package live in [`/docs`](docs) — kept for

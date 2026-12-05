@@ -1,0 +1,130 @@
+{
+ "version": "6.0.0",
+ "home": {
+  "title": "Anthropos Automation | Run your whole business from one screen",
+  "desc": "We build you a private control room: a dashboard, AI agents and a database that take bookings, answer customers, track your ads and keep your records in order."
+ },
+ "routes": {
+  "services": {
+   "file": "services",
+   "tpl": "services",
+   "title": "Ten automations, one control room | Anthropos Automation",
+   "desc": "Ten automations that all report to one control room. Switch on what you need and see what each one adds to your screen."
+  },
+  "services/website-in-8-hours": {
+   "file": "service-web8",
+   "tpl": "servicepage",
+   "title": "Website in under 8 hours | Anthropos Automation",
+   "desc": "You tell us about your business in the morning."
+  },
+  "services/seo-automation": {
+   "file": "service-seo",
+   "tpl": "servicepage",
+   "title": "SEO automation | Anthropos Automation",
+   "desc": "Search work is never finished, which is why most owners stop doing it. Your agents check your pages, find what people search for and prepare the fixes every week."
+  },
+  "services/website-automation": {
+   "file": "service-webauto",
+   "tpl": "servicepage",
+   "title": "Website automation | Anthropos Automation",
+   "desc": "Most websites collect a message and stop. Yours books the appointment, sends the confirmation, updates your records and tells you only when you are needed."
+  },
+  "services/ad-tracking-automation": {
+   "file": "service-ads",
+   "tpl": "servicepage",
+   "title": "Ad tracking automation | Anthropos Automation",
+   "desc": "The ad platforms show you clicks. You need to know which ad became a booking or an order. We connect your ads to your real results and put the answer in one plain report."
+  },
+  "services/live-google-tracking": {
+   "file": "service-google",
+   "tpl": "servicepage",
+   "title": "Live Google tracking | Anthropos Automation",
+   "desc": "Google Analytics and Search Console hold the answers, behind menus nobody has time for."
+  },
+  "services/email-automation": {
+   "file": "service-email",
+   "tpl": "servicepage",
+   "title": "Email automation | Anthropos Automation",
+   "desc": "Your agent reads what comes in, answers the questions it is allowed to answer, books what can be booked and puts the rest in front of you with a draft reply ready."
+  },
+  "services/whatsapp-automation": {
+   "file": "service-whatsapp",
+   "tpl": "servicepage",
+   "title": "WhatsApp automation | Anthropos Automation",
+   "desc": "Your customers already write to you on WhatsApp. Your agent answers the common questions at once, takes bookings in the chat and calls you in when a person is needed."
+  },
+  "services/ecommerce-automation": {
+   "file": "service-ecom",
+   "tpl": "servicepage",
+   "title": "E-commerce automation | Anthropos Automation",
+   "desc": "Orders, stock, customer questions and follow-ups are connected, so nothing is typed twice."
+  },
+  "services/ecommerce-auto-setup": {
+   "file": "service-setup",
+   "tpl": "servicepage",
+   "title": "E-commerce auto-setup | Anthropos Automation",
+   "desc": "Starting a shop means a hundred small settings: products, payments, shipping, taxes, emails."
+  },
+  "services/database-automation": {
+   "file": "service-db",
+   "tpl": "servicepage",
+   "title": "Database automation | Anthropos Automation",
+   "desc": "Customers in one tool, orders in another, bookings in a notebook."
+  },
+  "industries/restaurants": {
+   "file": "industry-restaurant",
+   "tpl": "industrypage",
+   "title": "AI agents for restaurants | Anthropos Automation",
+   "desc": "Bookings, messages, ads and reviews keep arriving while the kitchen is full."
+  },
+  "industries/medical-practices": {
+   "file": "industry-clinic",
+   "tpl": "industrypage",
+   "title": "AI agents for medical practices | Anthropos Automation",
+   "desc": "A new patient searches, finds three practices and writes to all of them."
+  },
+  "industries/law-firms": {
+   "file": "industry-law",
+   "tpl": "industrypage",
+   "title": "AI agents for law firms | Anthropos Automation",
+   "desc": "Someone with a legal problem writes to two or three firms. The first to reply often gets the call."
+  },
+  "industries/online-shops": {
+   "file": "industry-shop",
+   "tpl": "industrypage",
+   "title": "AI agents for online shops | Anthropos Automation",
+   "desc": "Orders on Shopify, messages on Amazon, stock on eBay, a cart left at midnight."
+  },
+  "industries/tax-advisers": {
+   "file": "industry-tax",
+   "tpl": "industrypage",
+   "title": "AI agents for tax advisers and accountants | Anthropos Automation",
+   "desc": "Every year the same weeks: new enquiries, missing documents and reminders nobody has time to send."
+  },
+  "industries/content-creators": {
+   "file": "industry-creator",
+   "tpl": "industrypage",
+   "title": "AI agents for content creators | Anthropos Automation",
+   "desc": "You publish, launch and answer everyone yourself. Your agents welcome each new reader, nudge the student who stalled and show you what brings paying subscribers."
+  },
+  "industries/marketing-teams": {
+   "file": "industry-marketing",
+   "tpl": "industrypage",
+   "title": "AI agents for marketing teams | Anthropos Automation",
+   "desc": "Your numbers live in six tools and one spreadsheet that somebody builds by hand each week."
+  }
+ },
+ "redirects": {
+  "services/regulated-professionals": "industries/law-firms",
+  "services/medical-professionals": "industries/medical-practices",
+  "services/ecommerce-retail": "industries/online-shops",
+  "services/creators-coaches": "industries/content-creators",
+  "services/freelancers-agencies": "industries/marketing-teams",
+  "services/b2b-providers": "industries/marketing-teams",
+  "services/service-professionals": "services",
+  "marketing-automation": "services",
+  "social-media-automation": "services",
+  "business-launch": "services",
+  "industries": "services"
+ }
+}
