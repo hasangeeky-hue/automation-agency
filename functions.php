@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ANTHROPOS_VERSION', '6.1.1' );
+define( 'ANTHROPOS_VERSION', '6.2.0' );
 
 /**
  * Never serve a STALE full-page cache for the homepage.
@@ -501,15 +501,14 @@ add_action( 'wp_head', 'anthropos_schema_organization', 2 );
  * crawlers (GPTBot, PerplexityBot, Google-Extended, etc.), which we WANT for
  * AEO/GEO, so nothing to block. */
 
-/** Preconnect hints for the two third-party origins the theme depends on. */
-function anthropos_resource_hints( $urls, $relation_type ) {
-	if ( 'preconnect' === $relation_type ) {
-		$urls[] = array( 'href' => 'https://fonts.googleapis.com', 'crossorigin' );
-		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
-	}
-	return $urls;
+/**
+ * The typefaces are served from this website since v6.2 (assets/fonts/), so no
+ * visitor's address goes to Google for them. The text face is loaded early.
+ */
+function anthropos_font_preload() {
+	echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url( get_template_directory_uri() . '/assets/fonts/mona-sans-latin.woff2' ) . '">' . "\n";
 }
-add_filter( 'wp_resource_hints', 'anthropos_resource_hints', 10, 2 );
+add_action( 'wp_head', 'anthropos_font_preload', 2 );
 
 /**
  * One-time migration: strip em-dashes (and en-dashes) from ALREADY-PUBLISHED
@@ -549,8 +548,8 @@ function anthropos_assets() {
 	$dir = get_template_directory_uri();
 	wp_enqueue_style(
 		'anthropos-fonts',
-		'https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap',
-		array(), null
+		$dir . '/assets/css/aa-fonts.css',
+		array(), ANTHROPOS_VERSION
 	);
 	// every page: the menu, the consultation pop-up hand-over and the contact form
 	wp_enqueue_script( 'anthropos-site', $dir . '/assets/js/aa-site.js', array(), ANTHROPOS_VERSION, true );
