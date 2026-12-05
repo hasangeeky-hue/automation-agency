@@ -1,0 +1,67 @@
+<main class="aa-pg">
+<section class="aa-pg-top">
+<div class="aa-arc" aria-hidden="true"></div>
+<div>
+<h1>Contact Anthropos Automation</h1>
+<p>Ask a question, tell us which task is eating your time, or book a free <span style="white-space:nowrap">30-minute</span> consultation. We answer by email.</p>
+</div>
+</section>
+
+<div class="aa-contact">
+<div>
+<h2>Three ways to reach us</h2>
+<ul class="aa-ways">
+<li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21h8M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg><span><b>Send a message</b><span>Use the form on this page. It goes straight to our inbox.</span></span></li>
+<li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2z"/></svg><span><b>Write an email</b><span><a href="mailto:contact@anthropos-automation.com">contact@anthropos-automation.com</a></span></span></li>
+<li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v3M16 2v3M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2zM3 9h18M9 15l2 2 4-4"/></svg><span><b>Talk to us on a call</b><span>You answer a few short questions, then pick a time. <button type="button" class="aa-linkbtn" data-open-consult>Book a free consultation</button></span></span></li>
+</ul>
+
+<div class="aa-qa">
+<h2>Before you write</h2>
+<h3>What should I put in the message?</h3>
+<p>Two things are enough: what your business does, and the one task that costs you the most time. If you already know which service you want, choose it in the form.</p>
+<h3>Does the first consultation cost anything?</h3>
+<p>No. The first consultation is free, takes 30 minutes and places you under no obligation.</p>
+<h3>What happens to the details I send?</h3>
+<p>We use them only to answer you. Our <a href="/privacy-policy/#contact-form">privacy policy</a> says what we store, for how long, and how to have it deleted.</p>
+</div>
+</div>
+
+<form id="form" class="aa-form" method="post" action="/wp-admin/admin-post.php" data-aa-contact>
+<input type="hidden" name="action" value="anthropos_contact">
+<input type="hidden" name="ct_t" value="">
+<div class="aa-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="ct_website" tabindex="-1" autocomplete="off"></label></div>
+<div class="aa-note aa-note-ok" data-aa-note="1" role="status" hidden><b>Thank you, your message has arrived.</b> We will answer by email.</div>
+<div class="aa-note aa-note-err" data-aa-note="0" role="alert" hidden><b>Your message was not sent.</b> Please enter your name, a valid email address and your message, tick the box, and send it again.</div>
+<div class="aa-note aa-note-err" data-aa-note="limit" role="alert" hidden><b>Your message was not sent.</b> Too many messages came from your connection in the last hour. Please try again later, or write to <a href="mailto:contact@anthropos-automation.com">contact@anthropos-automation.com</a>.</div>
+<div class="aa-two">
+<div class="aa-f"><label for="ct_name">Your name</label><input id="ct_name" name="ct_name" type="text" autocomplete="name" maxlength="120" required></div>
+<div class="aa-f"><label for="ct_biz">Business name or website <small>(optional)</small></label><input id="ct_biz" name="ct_biz" type="text" autocomplete="organization" maxlength="160"></div>
+</div>
+<div class="aa-two">
+<div class="aa-f"><label for="ct_email">Your email</label><input id="ct_email" name="ct_email" type="email" autocomplete="email" maxlength="160" required></div>
+<div class="aa-f"><label for="ct_phone">Phone or WhatsApp <small>(optional)</small></label><input id="ct_phone" name="ct_phone" type="tel" autocomplete="tel" maxlength="40"></div>
+</div>
+<div class="aa-f"><label for="ct_topic">What is it about?</label>
+<select id="ct_topic" name="ct_topic">
+<option value="Not sure yet">I am not sure yet</option>
+<option value="Website in under 8 hours">Website in under 8 hours</option>
+<option value="SEO automation">SEO automation</option>
+<option value="Website automation">Website automation</option>
+<option value="Ad tracking automation">Ad tracking automation</option>
+<option value="Live Google tracking">Live Google tracking</option>
+<option value="Email automation">Email automation</option>
+<option value="WhatsApp automation">WhatsApp automation</option>
+<option value="E-commerce automation">E-commerce automation</option>
+<option value="E-commerce auto-setup">E-commerce auto-setup</option>
+<option value="Database automation">Database automation</option>
+<option value="Something else">Something else</option>
+</select></div>
+<div class="aa-f"><label for="ct_message">Your message</label><textarea id="ct_message" name="ct_message" maxlength="5000" required></textarea></div>
+<label class="aa-check"><input type="checkbox" name="ct_consent" value="1" required><span>I agree that Anthropos Automation uses these details to answer my message. I have read the <a href="/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+<button type="submit">Send message</button>
+<p class="aa-after">We use your details only to answer you, and we never sell them.</p>
+</form>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contact Anthropos Automation","url":"https://anthropos-automation.com/contact/","mainEntity":{"@type":"Organization","name":"Anthropos Automation","legalName":"Anthropos Automation Service LLC","url":"https://anthropos-automation.com/","email":"contact@anthropos-automation.com","address":{"@type":"PostalAddress","streetAddress":"1309 Coffeen Avenue STE 1200","addressLocality":"Sheridan","addressRegion":"WY","postalCode":"82801","addressCountry":"US"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"contact@anthropos-automation.com","availableLanguage":"en"}}}</script>
+</main>

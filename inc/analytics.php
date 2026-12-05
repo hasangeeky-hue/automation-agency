@@ -8,9 +8,10 @@
  * for future tag management. IMPORTANT: because GA4 is loaded here directly,
  * do NOT also add a GA4 tag inside GTM, that would double-count.
  *
- * Nothing collects data until the visitor accepts the cookie banner: Consent
- * Mode defaults analytics/ads to 'denied', and only Accept flips
- * analytics_storage to 'granted'.
+ * Nothing is loaded from Google until the visitor accepts the cookie banner
+ * (v6.1): Consent Mode defaults to 'denied', and the GA4 and GTM scripts are
+ * only added to the page by aaLoadTags(), which runs on Accept or when an
+ * earlier Accept is remembered. A visitor who declines sends Google nothing.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -43,22 +44,27 @@ gtag('consent','default',{
   ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
   analytics_storage:'denied', wait_for_update:500
 });
-try{ if(localStorage.getItem('aa_consent')==='granted'){ gtag('consent','update',{analytics_storage:'granted'}); } }catch(e){}
+// Google Analytics 4 and Google Tag Manager: added to the page only after consent.
+window.aaLoadTags = function(){
+  gtag('consent','update',{analytics_storage:'granted'});
+  if (window.aaTagsOn) { return; }
+  window.aaTagsOn = true;
+  var ga4 = '<?php echo esc_js( $ga4 ); ?>', gtm = '<?php echo esc_js( $gtm ); ?>', s;
+  if (ga4) {
+    s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4);
+    document.head.appendChild(s);
+    gtag('js', new Date()); gtag('config', ga4);
+  }
+  if (gtm) {
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtm);
+    document.head.appendChild(s);
+  }
+};
+try{ if(localStorage.getItem('aa_consent')==='granted'){ window.aaLoadTags(); } }catch(e){}
 </script>
-<?php if ( '' !== $ga4 ) : ?>
-<!-- Google Analytics 4 (consent-gated) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo esc_attr( $ga4 ); ?>"></script>
-<script>gtag('js', new Date());gtag('config','<?php echo esc_js( $ga4 ); ?>');</script>
-<?php endif; ?>
-<?php if ( '' !== $gtm ) : ?>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','<?php echo esc_js( $gtm ); ?>');</script>
-<!-- End Google Tag Manager -->
-<?php endif; ?>
 	<?php
 }
 add_action( 'wp_head', 'anthropos_gtm_head', 1 );
@@ -74,7 +80,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 	<?php
 }
-add_action( 'wp_body_open', 'anthropos_gtm_body' );
+// Not hooked since v6.1: this frame would load Google Tag Manager for visitors without
+// JavaScript, who cannot be asked for consent.
 
 /**
  * Push dataLayer events for conversion tracking: 'consultation_opened' when the
@@ -119,8 +126,8 @@ function anthropos_consent_banner() {
 			var t=e.target.closest('[data-cc]');
 			if(t){
 				var v=t.getAttribute('data-cc');
-				if(v==='accept'){ set('granted'); try{ if(window.gtag){ gtag('consent','update',{analytics_storage:'granted'}); } }catch(err){} }
-				else { set('denied'); }
+				if(v==='accept'){ set('granted'); try{ if(window.aaLoadTags){ window.aaLoadTags(); } }catch(err){} }
+				else { set('denied'); try{ if(window.gtag){ gtag('consent','update',{analytics_storage:'denied'}); } }catch(err){} }
 				b.hidden=true;
 			}
 			if(e.target.closest('[data-cc-open]')){ e.preventDefault(); b.hidden=false; }

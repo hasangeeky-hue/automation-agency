@@ -1,9 +1,10 @@
 {
- "version": "6.0.0",
+ "version": "6.1.0",
  "home": {
   "title": "Anthropos Automation | Run your whole business from one screen",
   "desc": "We build you a private control room: a dashboard, AI agents and a database that take bookings, answer customers, track your ads and keep your records in order."
  },
+ "whatsapp": "",
  "routes": {
   "services": {
    "file": "services",
@@ -112,6 +113,18 @@
    "tpl": "industrypage",
    "title": "AI agents for marketing teams | Anthropos Automation",
    "desc": "Your numbers live in six tools and one spreadsheet that somebody builds by hand each week."
+  },
+  "contact": {
+   "file": "contact",
+   "tpl": "plain",
+   "title": "Contact us | Anthropos Automation",
+   "desc": "Send Anthropos Automation a message, write an email or book a free 30-minute consultation. We answer by email."
+  },
+  "privacy-policy": {
+   "file": "privacy",
+   "tpl": "plain",
+   "title": "Privacy policy | Anthropos Automation",
+   "desc": "What Anthropos Automation collects, why, who receives it, how long it is kept, and how you can see, correct or delete your data under the GDPR."
   }
  },
  "redirects": {
