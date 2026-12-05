@@ -1,10 +1,10 @@
 {
- "version": "6.2.0",
+ "version": "6.2.1",
  "home": {
   "title": "Anthropos Automation | Run your whole business from one screen",
   "desc": "We build you a private control room: a dashboard, AI agents and a database that take bookings, answer customers, track your ads and keep your records in order."
  },
- "whatsapp": "",
+ "whatsapp": "15558258080",
  "routes": {
   "services": {
    "file": "services",
