@@ -1,5 +1,5 @@
 {
- "version": "6.1.0",
+ "version": "6.1.1",
  "home": {
   "title": "Anthropos Automation | Run your whole business from one screen",
   "desc": "We build you a private control room: a dashboard, AI agents and a database that take bookings, answer customers, track your ads and keep your records in order."
@@ -119,6 +119,24 @@
    "tpl": "plain",
    "title": "Contact us | Anthropos Automation",
    "desc": "Send Anthropos Automation a message, write an email or book a free 30-minute consultation. We answer by email."
+  },
+  "terms": {
+   "file": "terms",
+   "tpl": "plain",
+   "title": "Terms of service | Anthropos Automation",
+   "desc": "The terms for using the Anthropos Automation website and for the free consultation: no obligation, ownership of what we build, liability and governing law."
+  },
+  "imprint": {
+   "file": "imprint",
+   "tpl": "plain",
+   "title": "Imprint | Anthropos Automation",
+   "desc": "Who runs this website: Anthropos Automation Service LLC, Sheridan, Wyoming. Company details, representative and contact."
+  },
+  "cookie-policy": {
+   "file": "cookies",
+   "tpl": "plain",
+   "title": "Cookie policy | Anthropos Automation",
+   "desc": "Which cookies the Anthropos Automation website uses, when they are set, how long they last, and how to change your choice."
   },
   "privacy-policy": {
    "file": "privacy",
