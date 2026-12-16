@@ -28,11 +28,6 @@ while ( have_posts() ) : the_post();
 		elseif ( $top_page )  { $svc_url = get_permalink( $top_page ); }
 		else                  { $svc_url = home_url( '/services/' . $cat->slug . '/' ); }
 		$svc_label = $cat->name;
-	} elseif ( $tags ) {
-		foreach ( $tags as $t ) {
-			if ( 'mkt' === $t->slug ) { $svc_url = home_url( '/marketing-automation/' ); $svc_label = 'Marketing Automation'; break; }
-			if ( 'soc' === $t->slug ) { $svc_url = home_url( '/social-media-automation/' ); $svc_label = 'Social Media Automation'; break; }
-		}
 	}
 	if ( ! $svc_url ) { $svc_url = home_url( '/services/' ); $svc_label = 'our services'; }
 
@@ -108,15 +103,15 @@ if ( count( $faq_items ) >= 2 ) {
 	<div class="art art-head">
 		<div class="art-cover">
 			<canvas class="fx" data-net data-nodes="42" data-pulses="30" data-z="18" aria-hidden="true"></canvas>
-			<span class="acv-tag"><?php echo esc_html( $ptype_label . ( $cat ? ' · ' . $cat->name : '' ) ); ?></span>
+			<span class="acv-tag"><?php echo esc_html( $cat ? $cat->name : $ptype_label ); ?></span>
 		</div>
 		<div class="crumb" style="margin-top:18px">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a> /
 			<?php if ( $cat ) : ?><a href="<?php echo esc_url( $svc_url ); ?>"><?php echo esc_html( $cat->name ); ?></a> / <?php endif; ?>
-			<?php echo esc_html( get_the_date() ); ?> · <?php echo (int) $mins; ?> min read
+			<?php echo esc_html( get_the_date() ); ?>, <?php echo (int) $mins; ?> min read
 		</div>
 		<h1><?php the_title(); ?></h1>
-		<div class="byline"><span class="ava">A</span><span><b>Anthropos Automation</b> · Editorial team<br>Reviewed <?php echo esc_html( get_the_modified_date() ); ?> · <?php echo esc_html( $cat ? $cat->name : $ptype_label ); ?></span></div>
+		<div class="byline"><span class="ava">A</span><span><b>Anthropos Automation</b>, editorial team<br>Reviewed <?php echo esc_html( get_the_modified_date() ); ?></span></div>
 	</div>
 
 	<?php if ( $blocks ) : ?>
@@ -167,8 +162,8 @@ if ( count( $faq_items ) >= 2 ) {
 
 		<?php if ( $prev || $next ) : ?>
 		<div class="prevnext">
-			<?php if ( $prev ) : ?><a href="<?php echo esc_url( get_permalink( $prev ) ); ?>"><span class="pn-k">← Previous</span><?php echo esc_html( get_the_title( $prev ) ); ?></a><?php else : ?><span></span><?php endif; ?>
-			<?php if ( $next ) : ?><a class="nx" href="<?php echo esc_url( get_permalink( $next ) ); ?>"><span class="pn-k">Next →</span><?php echo esc_html( get_the_title( $next ) ); ?></a><?php else : ?><span></span><?php endif; ?>
+			<?php if ( $prev ) : ?><a href="<?php echo esc_url( get_permalink( $prev ) ); ?>"><span class="pn-k">Previous</span><?php echo esc_html( get_the_title( $prev ) ); ?></a><?php else : ?><span></span><?php endif; ?>
+			<?php if ( $next ) : ?><a class="nx" href="<?php echo esc_url( get_permalink( $next ) ); ?>"><span class="pn-k">Next</span><?php echo esc_html( get_the_title( $next ) ); ?></a><?php else : ?><span></span><?php endif; ?>
 		</div>
 		<?php endif; ?>
 
@@ -176,8 +171,8 @@ if ( count( $faq_items ) >= 2 ) {
 			<h3>Want this working in your <?php echo esc_html( $cat ? $cat->name : 'business' ); ?>?</h3>
 			<p>Book a free, no-obligation consultation, answer a few quick questions and we map exactly where you are losing clients, then show you the fix.</p>
 			<div class="art-cta-row">
-				<button type="button" class="btn btn-cta" data-open-consult>Book a free consultation →</button>
-				<a class="btn btn-glass" href="<?php echo esc_url( $svc_url ); ?>">See the full system for <?php echo esc_html( $svc_label ); ?> →</a>
+				<button type="button" class="btn btn-cta" data-open-consult>Book a free consultation</button>
+				<a class="btn btn-glass" href="<?php echo esc_url( $svc_url ); ?>">See the full system for <?php echo esc_html( $svc_label ); ?></a>
 			</div>
 		</div>
 

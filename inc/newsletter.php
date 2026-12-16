@@ -35,7 +35,7 @@ function anthropos_newsletter_form() {
 				<?php wp_nonce_field( 'anthropos_newsletter', 'anthropos_nl_nonce' ); ?>
 				<span class="cf-hp" aria-hidden="true"><label>Leave this empty<input type="text" name="nl_hp" tabindex="-1" autocomplete="off"></label></span>
 				<input type="email" name="nl_email" placeholder="you@yourbusiness.com" aria-label="Your email address" required>
-				<button class="btn btn-cta" type="submit">Subscribe &rarr;</button>
+				<button class="btn btn-cta" type="submit">Subscribe</button>
 			</form>
 			<small>By subscribing you agree to our <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">privacy policy</a>. Unsubscribe any time.</small>
 		<?php endif; ?>

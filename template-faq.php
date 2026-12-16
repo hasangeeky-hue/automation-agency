@@ -18,11 +18,11 @@ $groups = array(
 		<div class="crumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a> / FAQ</div>
 		<h1>Straight answers, <span class="grad">no jargon</span></h1>
 		<p class="sub">Everything you'd ask before booking a call, grouped so you can jump to what matters. Still unsure? <b>The consultation is free and non-binding.</b></p>
-		<div class="hero-ctas"><a class="btn btn-cta" href="#cta">Book a non-binding consultation</a><a class="btn btn-glass" href="#groups">Read the FAQ ↓</a></div>
+		<div class="hero-ctas"><a class="btn btn-cta" href="#consult">Book a free consultation</a><a class="btn btn-glass" href="#groups">Read the FAQ</a></div>
 	</div>
 </section>
 <section id="groups">
-	<div class="wrap band reveal"><div class="eyebrow">FAQ · segmented by topic</div><h2>Find your question, fast</h2></div>
+	<div class="wrap band reveal"><div class="eyebrow">Grouped by topic</div><h2>Find your question, fast</h2></div>
 	<div class="wrap"><div class="faq-groups">
 		<?php foreach ( $groups as $g ) {
 			echo '<div class="faq-group reveal" style="--hue:' . esc_attr( $g[2] ) . '"><div class="fgh"><span class="fgd"></span>' . wp_kses_post( $g[0] ) . '</div><div class="faqwrap">';

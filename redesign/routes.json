@@ -1,5 +1,5 @@
 {
- "version": "6.2.2",
+ "version": "6.3.0",
  "home": {
   "title": "Anthropos Automation | Run your whole business from one screen",
   "desc": "We build you a private control room: a dashboard, AI agents and a database that take bookings, answer customers, track your ads and keep your records in order."
@@ -15,104 +15,104 @@
   "services/website-in-8-hours": {
    "file": "service-web8",
    "tpl": "servicepage",
-   "title": "Website in under 8 hours | Anthropos Automation",
-   "desc": "You tell us about your business in the morning."
+   "title": "Small business website in under 8 hours | Anthropos Automation",
+   "desc": "A fast, clear website for your business, written and built for you and live the same working day, with every enquiry and booking on your dashboard."
   },
   "services/seo-automation": {
    "file": "service-seo",
    "tpl": "servicepage",
-   "title": "SEO automation | Anthropos Automation",
-   "desc": "Search work is never finished, which is why most owners stop doing it. Your agents check your pages, find what people search for and prepare the fixes every week."
+   "title": "SEO automation for small businesses | Anthropos Automation",
+   "desc": "AI agents check your pages, watch what people search for and draft fixes every week. You approve each change and see the work on your dashboard."
   },
   "services/website-automation": {
    "file": "service-webauto",
    "tpl": "servicepage",
-   "title": "Website automation | Anthropos Automation",
-   "desc": "Most websites collect a message and stop. Yours books the appointment, sends the confirmation, updates your records and tells you only when you are needed."
+   "title": "Website automation for small businesses | Anthropos Automation",
+   "desc": "Your website answers every form, books appointments, updates its pages from your sheet and tells you only when a person is needed."
   },
   "services/ad-tracking-automation": {
    "file": "service-ads",
    "tpl": "servicepage",
-   "title": "Ad tracking automation | Anthropos Automation",
-   "desc": "The ad platforms show you clicks. You need to know which ad became a booking or an order. We connect your ads to your real results and put the answer in one plain report."
+   "title": "Ad tracking for Google Ads and Meta Ads | Anthropos Automation",
+   "desc": "See which Google or Meta ad brought which customer. One plain report every Monday, every sale counted once, with read-only access to your ad accounts."
   },
   "services/live-google-tracking": {
    "file": "service-google",
    "tpl": "servicepage",
-   "title": "Live Google tracking | Anthropos Automation",
-   "desc": "Google Analytics and Search Console hold the answers, behind menus nobody has time for."
+   "title": "Live Google tracking in plain words | Anthropos Automation",
+   "desc": "Your Google Analytics and Search Console numbers, live on your dashboard, each explained in one sentence and set up with consent from the start."
   },
   "services/email-automation": {
    "file": "service-email",
    "tpl": "servicepage",
-   "title": "Email automation | Anthropos Automation",
-   "desc": "Your agent reads what comes in, answers the questions it is allowed to answer, books what can be booked and puts the rest in front of you with a draft reply ready."
+   "title": "Email automation for small businesses | Anthropos Automation",
+   "desc": "An AI agent sorts your inbox, answers common questions from replies you approved, sends follow-ups on time and leaves a draft for anything sensitive."
   },
   "services/whatsapp-automation": {
    "file": "service-whatsapp",
    "tpl": "servicepage",
-   "title": "WhatsApp automation | Anthropos Automation",
-   "desc": "Your customers already write to you on WhatsApp. Your agent answers the common questions at once, takes bookings in the chat and calls you in when a person is needed."
+   "title": "WhatsApp automation for small businesses | Anthropos Automation",
+   "desc": "An AI agent answers your business WhatsApp: common questions in seconds, bookings in the chat, reminders, and a hand-over to you when a person is needed."
   },
   "services/ecommerce-automation": {
    "file": "service-ecom",
    "tpl": "servicepage",
-   "title": "E-commerce automation | Anthropos Automation",
-   "desc": "Orders, stock, customer questions and follow-ups are connected, so nothing is typed twice."
+   "title": "E-commerce automation for Shopify sellers | Anthropos Automation",
+   "desc": "Orders, stock, customer questions and cart reminders connected for Shopify, Amazon, eBay and TikTok Shop sellers. Refunds and reorders wait for your yes."
   },
   "services/ecommerce-auto-setup": {
    "file": "service-setup",
    "tpl": "servicepage",
-   "title": "E-commerce auto-setup | Anthropos Automation",
-   "desc": "Starting a shop means a hundred small settings: products, payments, shipping, taxes, emails."
+   "title": "Shopify shop setup, done for you | Anthropos Automation",
+   "desc": "We set up your Shopify shop: products, payments, shipping, taxes and order emails, tested with a real order and connected to your dashboard."
   },
   "services/database-automation": {
    "file": "service-db",
    "tpl": "servicepage",
-   "title": "Database automation | Anthropos Automation",
-   "desc": "Customers in one tool, orders in another, bookings in a notebook."
+   "title": "Database automation for small businesses | Anthropos Automation",
+   "desc": "Customers, orders and bookings from your spreadsheets and tools in one clean database that keeps itself up to date, inside your own accounts."
   },
   "industries/restaurants": {
    "file": "industry-restaurant",
    "tpl": "industrypage",
-   "title": "AI agents for restaurants | Anthropos Automation",
-   "desc": "Bookings, messages, ads and reviews keep arriving while the kitchen is full."
+   "title": "AI agents for restaurant owners | Anthropos Automation",
+   "desc": "Guests answered and tables booked in the chat while the kitchen is full. Review replies drafted for you, and allergy questions go to your team."
   },
   "industries/medical-practices": {
    "file": "industry-clinic",
    "tpl": "industrypage",
    "title": "AI agents for medical practices | Anthropos Automation",
-   "desc": "A new patient searches, finds three practices and writes to all of them."
+   "desc": "Every new-patient enquiry confirmed within a minute and passed to your front desk. Records and booking stay in your practice software."
   },
   "industries/law-firms": {
    "file": "industry-law",
    "tpl": "industrypage",
-   "title": "AI agents for law firms | Anthropos Automation",
-   "desc": "Someone with a legal problem writes to two or three firms. The first to reply often gets the call."
+   "title": "AI agents for law firms and solo lawyers | Anthropos Automation",
+   "desc": "Every enquiry confirmed within a minute, sorted by matter and followed up. The agent never gives legal advice. You handle the expertise."
   },
   "industries/online-shops": {
    "file": "industry-shop",
    "tpl": "industrypage",
-   "title": "AI agents for online shops | Anthropos Automation",
-   "desc": "Orders on Shopify, messages on Amazon, stock on eBay, a cart left at midnight."
+   "title": "AI agents for Shopify and online shops | Anthropos Automation",
+   "desc": "Orders and stock kept in step across Shopify, Amazon, eBay and TikTok Shop, with cart reminders and a weekly report on what each channel earned."
   },
   "industries/tax-advisers": {
    "file": "industry-tax",
    "tpl": "industrypage",
    "title": "AI agents for tax advisers and accountants | Anthropos Automation",
-   "desc": "Every year the same weeks: new enquiries, missing documents and reminders nobody has time to send."
+   "desc": "Enquiries confirmed, documents requested and polite reminders sent, even in peak season. The agent never gives tax advice. You handle the expertise."
   },
   "industries/content-creators": {
    "file": "industry-creator",
    "tpl": "industrypage",
    "title": "AI agents for content creators | Anthropos Automation",
-   "desc": "You publish, launch and answer everyone yourself. Your agents welcome each new reader, nudge the student who stalled and show you what brings paying subscribers."
+   "desc": "Every new reader welcomed, stalled students nudged and sponsor emails sorted to the top. Written in your voice, and nothing goes out without your yes."
   },
   "industries/marketing-teams": {
    "file": "industry-marketing",
    "tpl": "industrypage",
-   "title": "AI agents for marketing teams | Anthropos Automation",
-   "desc": "Your numbers live in six tools and one spreadsheet that somebody builds by hand each week."
+   "title": "AI agents for marketing managers and teams | Anthropos Automation",
+   "desc": "Every customer tied to the campaign that brought them, Google and Meta numbers on one screen, and a Monday report written in plain words."
   },
   "contact": {
    "file": "contact",

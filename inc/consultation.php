@@ -353,9 +353,18 @@ function anthropos_handle_consultation() {
 				array( 'test_form' => false, 'mimes' => array( 'jpg|jpeg' => 'image/jpeg', 'pdf' => 'application/pdf' ) )
 			);
 			if ( is_array( $upload ) && empty( $upload['error'] ) && ! empty( $upload['file'] ) ) {
-				$attachments[] = $upload['file'];
-				$attach_url    = $upload['url'];
-				$lines[]       = "\nAttachment: " . $upload['url'];
+				// Move the file out of the public uploads folder into a folder the web server refuses to serve.
+				$private = anthropos_private_upload_dir();
+				$kept    = $upload['file'];
+				if ( '' !== $private ) {
+					$target = $private . '/' . wp_generate_password( 12, false ) . '-' . basename( $upload['file'] );
+					if ( @rename( $upload['file'], $target ) ) {
+						$kept = $target;
+					}
+				}
+				$attachments[] = $kept;
+				$attach_url    = basename( $kept );
+				$lines[]       = "\nAttachment: attached to this email (kept on the server, not public: " . basename( $kept ) . ')';
 			}
 		} else {
 			$lines[] = "\n(Attachment was over 2 MB and was not accepted.)";
@@ -405,6 +414,25 @@ function anthropos_handle_consultation() {
 }
 add_action( 'admin_post_nopriv_anthropos_consult', 'anthropos_handle_consultation' );
 add_action( 'admin_post_anthropos_consult', 'anthropos_handle_consultation' );
+
+/**
+ * Folder for files sent with the consultation form. It sits inside uploads but the web
+ * server refuses every request for it (.htaccess), so a file cannot be opened by its address.
+ * Returns '' if the folder cannot be made.
+ */
+function anthropos_private_upload_dir() {
+	$up = wp_upload_dir();
+	if ( empty( $up['basedir'] ) ) { return ''; }
+	$dir = trailingslashit( $up['basedir'] ) . 'anthropos-private';
+	if ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) { return ''; }
+	if ( ! file_exists( $dir . '/.htaccess' ) ) {
+		@file_put_contents( $dir . '/.htaccess', "Require all denied\nDeny from all\n" );
+	}
+	if ( ! file_exists( $dir . '/index.php' ) ) {
+		@file_put_contents( $dir . '/index.php', "<?php\n// Silence.\n" );
+	}
+	return $dir;
+}
 
 /** Floating WhatsApp button (only shown once a number is configured). */
 function anthropos_whatsapp_float() {

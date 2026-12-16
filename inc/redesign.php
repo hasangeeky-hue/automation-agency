@@ -165,17 +165,90 @@ function anthropos_rd_meta() {
 	echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
 	echo '<meta property="og:description" content="' . esc_attr( $desc ) . '">' . "\n";
 	echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
-	echo '<meta name="twitter:card" content="summary">' . "\n";
+	echo '<meta property="og:site_name" content="Anthropos Automation">' . "\n";
+	echo '<meta property="og:image" content="' . esc_url( anthropos_rd_share_image() ) . '">' . "\n";
+	echo '<meta property="og:image:width" content="1200">' . "\n";
+	echo '<meta property="og:image:height" content="630">' . "\n";
+	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 	echo '<meta name="twitter:title" content="' . esc_attr( $title ) . '">' . "\n";
 	echo '<meta name="twitter:description" content="' . esc_attr( $desc ) . '">' . "\n";
+	echo '<meta name="twitter:image" content="' . esc_url( anthropos_rd_share_image() ) . '">' . "\n";
 }
+
+/** The picture shown when a page is shared (1200 x 630, generated from wp/og/share.html). */
+function anthropos_rd_share_image() {
+	return get_template_directory_uri() . '/assets/img/og-share.png';
+}
+
+/** Old templates: a post without its own picture is shared with the site picture. */
+function anthropos_rd_og_default( $img ) {
+	return $img ? $img : anthropos_rd_share_image();
+}
+add_filter( 'anthropos_og_image', 'anthropos_rd_og_default' );
 
 /** On a redrawn page, replace the old templates' meta tags with the page's own. */
 function anthropos_rd_head_setup() {
-	if ( ! anthropos_rd_head() ) { return; }
+	if ( ! anthropos_rd_head() ) {
+		// Old templates: on a single post or page, anthropos_seo_head prints the full set of tags
+		// (with the picture and the canonical link), so the older, shorter set and WordPress's own canonical link would repeat them.
+		if ( is_singular() ) {
+			remove_action( 'wp_head', 'anthropos_document_meta', 1 );
+			remove_action( 'wp_head', 'rel_canonical' );
+		}
+		return;
+	}
 	remove_action( 'wp_head', 'anthropos_seo_head', 2 );
 	remove_action( 'wp_head', 'anthropos_document_meta', 1 );
 	remove_action( 'wp_head', 'rel_canonical' );
 	add_action( 'wp_head', 'anthropos_rd_meta', 1 );
 }
 add_action( 'wp', 'anthropos_rd_head_setup' );
+
+/* ---------- sitemap ---------- */
+
+/**
+ * WordPress builds wp-sitemap.xml from database pages only. The redrawn pages are not in the
+ * database, so they get their own list (wp-sitemap-anthropos-1.xml), and database pages whose
+ * address now redirects or is served by a redrawn page are left out of the pages list.
+ */
+if ( class_exists( 'WP_Sitemaps_Provider' ) && ! class_exists( 'Anthropos_RD_Sitemap' ) ) {
+	class Anthropos_RD_Sitemap extends WP_Sitemaps_Provider {
+		public function __construct() {
+			$this->name        = 'anthropos';
+			$this->object_type = 'anthropos';
+		}
+		public function get_url_list( $page_num, $object_subtype = '' ) {
+			$list = array();
+			$data = anthropos_rd_data();
+			foreach ( $data['routes'] as $path => $page ) {
+				$list[] = array( 'loc' => home_url( '/' . trim( (string) $path, '/' ) . '/' ) );
+			}
+			return $list;
+		}
+		public function get_max_num_pages( $object_subtype = '' ) {
+			return 1;
+		}
+	}
+}
+
+function anthropos_rd_sitemap() {
+	if ( class_exists( 'Anthropos_RD_Sitemap' ) && function_exists( 'wp_register_sitemap_provider' ) ) {
+		wp_register_sitemap_provider( 'anthropos', new Anthropos_RD_Sitemap() );
+	}
+}
+add_action( 'init', 'anthropos_rd_sitemap' );
+
+function anthropos_rd_sitemap_skip_pages( $args, $post_type ) {
+	if ( 'page' !== $post_type ) { return $args; }
+	$data = anthropos_rd_data();
+	$skip = array();
+	foreach ( array_merge( array_keys( $data['routes'] ), array_keys( $data['redirects'] ) ) as $path ) {
+		$found = get_page_by_path( (string) $path );
+		if ( $found ) { $skip[] = (int) $found->ID; }
+	}
+	if ( $skip ) {
+		$args['post__not_in'] = isset( $args['post__not_in'] ) ? array_merge( (array) $args['post__not_in'], $skip ) : $skip;
+	}
+	return $args;
+}
+add_filter( 'wp_sitemaps_posts_query_args', 'anthropos_rd_sitemap_skip_pages', 10, 2 );
