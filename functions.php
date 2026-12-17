@@ -946,3 +946,6 @@ function anthropos_once_630_settings() {
 	}
 }
 add_action( 'init', 'anthropos_once_630_settings', 99 );
+
+/** Title separator "|" like the redrawn pages (no long dash in tab titles). */
+add_filter( 'document_title_separator', function () { return '|'; } );
