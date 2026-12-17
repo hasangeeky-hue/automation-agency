@@ -205,7 +205,7 @@ function anthropos_intake_move_old_messages() {
 			'v'           => 1,
 			'sid'         => 'wp-contact-' . $post->ID . '-' . substr( md5( $post->post_date_gmt . $post->ID ), 0, 8 ),
 			'form'        => 'contact',
-			'received_at' => mysql2date( 'c', $post->post_date_gmt, false ),
+			'received_at' => gmdate( 'c', strtotime( $post->post_date_gmt . ' UTC' ) ),
 			'page'        => home_url( '/contact/' ),
 			'consent'     => array(
 				'text' => 'I agree that Anthropos Automation uses these details to answer my message. I have read the privacy policy.',
