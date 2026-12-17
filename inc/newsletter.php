@@ -1,21 +1,14 @@
 <?php
 /**
  * Newsletter subscription box (shown under the CTA on every blog/guide).
- * Self-contained: submits to admin-post.php, emails the new subscriber to the
- * business, and optionally forwards to a webhook (n8n / Mailchimp / Brevo) so a
- * real double-opt-in provider can be connected later. No external dependency.
+ * Submits to admin-post.php; the address is sealed and delivered to our own
+ * server (inc/intake.php), where it waits for double opt-in. The website keeps no copy.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** Where new-subscriber notifications are sent. */
 function anthropos_newsletter_email() {
 	return apply_filters( 'anthropos_newsletter_email', get_option( 'admin_email' ) );
-}
-
-/** Optional webhook, paste an n8n / Mailchimp / Brevo endpoint to push each
- *  subscriber automatically (for real double-opt-in). Empty = email only. */
-function anthropos_newsletter_webhook_url() {
-	return apply_filters( 'anthropos_newsletter_webhook_url', '' );
 }
 
 /** Render the newsletter box. */
@@ -26,7 +19,7 @@ function anthropos_newsletter_form() {
 	<div class="art-news" id="news">
 		<h4>Get the next guide in your inbox</h4>
 		<?php if ( $ok ) : ?>
-			<p class="art-news-ok"><b>You're subscribed, thank you.</b> Practical automation guides, straight to your inbox.</p>
+			<p class="art-news-ok"><b>Thank you, you are on the list.</b> Before the first guide we send one short email to confirm your address.</p>
 		<?php else : ?>
 			<p>Plain-language automation guides for busy business owners. No spam, unsubscribe any time.</p>
 			<?php if ( $err ) : ?><p class="art-news-err">Please enter a valid email address and try again.</p><?php endif; ?>
@@ -56,22 +49,32 @@ function anthropos_handle_newsletter() {
 		exit;
 	}
 	$email = isset( $_POST['nl_email'] ) ? sanitize_email( wp_unslash( $_POST['nl_email'] ) ) : '';
+	// At most five sign-ups an hour from one connection.
+	$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+	$key   = 'aa_nl_' . substr( md5( wp_salt( 'nonce' ) . '|' . $ip ), 0, 24 );
+	$count = (int) get_transient( $key );
+	if ( $count >= 5 ) {
+		wp_safe_redirect( add_query_arg( 'nl', 'error', $back ) . '#news' );
+		exit;
+	}
+	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 	if ( ! is_email( $email ) ) {
 		wp_safe_redirect( add_query_arg( 'nl', 'error', $back ) . '#news' );
 		exit;
 	}
 
-	wp_mail( anthropos_newsletter_email(), 'New newsletter subscriber', "New subscriber: " . $email . "\nFrom page: " . $back . "\nAt: " . current_time( 'mysql' ) . "\n" );
-
-	$hook = trim( (string) anthropos_newsletter_webhook_url() );
-	if ( '' !== $hook ) {
-		wp_remote_post( $hook, array(
-			'timeout'  => 8,
-			'blocking' => false,
-			'headers'  => array( 'Content-Type' => 'application/json' ),
-			'body'     => wp_json_encode( array( 'email' => $email, 'source' => $back, 'received' => current_time( 'mysql' ) ) ),
-		) );
+	$payload = anthropos_intake_payload(
+		'newsletter',
+		array( 'email' => $email ),
+		$back,
+		'By subscribing you agree to our privacy policy. Unsubscribe any time.'
+	);
+	$result = anthropos_intake_submit( $payload );
+	if ( 'failed' === $result ) {
+		wp_safe_redirect( add_query_arg( 'nl', 'error', $back ) . '#news' );
+		exit;
 	}
+	anthropos_intake_notify( 'Newsletter sign-up', $result );
 
 	wp_safe_redirect( add_query_arg( 'nl', 'ok', $back ) . '#news' );
 	exit;

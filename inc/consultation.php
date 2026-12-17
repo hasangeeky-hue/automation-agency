@@ -221,7 +221,7 @@ function anthropos_consultation_form() {
 
 				<label class="cf-consent"><input type="checkbox" name="cf_consent" value="1" required> <span>I agree to be contacted about my enquiry, and I have read the <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" target="_blank" rel="noopener">privacy policy</a>. <span class="cf-star">*</span></span></label>
 
-				<button class="btn btn-cta cf-submit" type="submit">Send answers &amp; pick a time &rarr;</button>
+				<button class="btn btn-cta cf-submit" type="submit">Send answers and pick a time</button>
 				<p class="cf-book-hint">Next you will choose a time slot, shown in your own timezone.</p>
 			</form>
 		<?php endif; ?>
@@ -301,138 +301,64 @@ function anthropos_handle_consultation() {
 		exit;
 	}
 
-	$fields = anthropos_consultation_fields();
-	// Pull the key triage answers to the very top of the email.
 	$pick = function( $key ) {
 		$v = isset( $_POST[ 'cf_q_' . $key ] ) ? wp_unslash( $_POST[ 'cf_q_' . $key ] ) : '';
 		if ( is_array( $v ) ) { $v = implode( ', ', array_map( 'sanitize_text_field', $v ) ); }
 		else { $v = sanitize_text_field( $v ); }
-		return '' !== $v ? $v : '-';
+		return substr( $v, 0, 300 );
 	};
-
+	$answers = array();
+	foreach ( anthropos_consultation_fields() as $f ) {
+		$answers[] = array( $f['label'], '' !== $pick( $f['key'] ) ? $pick( $f['key'] ) : '-' );
+	}
 	$score = anthropos_lead_score( $pick( 'urgency' ), $pick( 'budget' ) );
 
-	$lines = array(
-		'NEW CONSULTATION REQUEST',
-		'========================',
-		'',
-		'>> QUICK TRIAGE',
-		'   Priority: ' . $score,
-		'   Segment : ' . $pick( 'segment' ),
-		'   Pain    : ' . $pick( 'pain' ),
-		'   Wants   : ' . $pick( 'goal' ),
-		'   Budget  : ' . $pick( 'budget' ),
-		'   Urgency : ' . $pick( 'urgency' ),
-		'',
-		'>> CONTACT',
-		'   Name    : ' . $name,
-		'   Business: ' . ( '' !== $biz ? $biz : '-' ),
-		'   Email   : ' . $email,
-		'   Phone   : ' . ( '' !== $phone ? $phone : '-' ),
-		'',
-		'>> ALL ANSWERS',
-	);
-	foreach ( $fields as $f ) {
-		$lines[] = '   ' . $f['label'];
-		$lines[] = '     -> ' . $pick( $f['key'] );
-	}
-	if ( '' !== $notes ) {
-		$lines[] = '';
-		$lines[] = '>> NOTES';
-		$lines[] = '   ' . $notes;
-	}
-
-	// Handle an optional JPEG/PDF upload, capped at 2 MB.
-	$attachments = array();
-	$attach_url  = '';
-	if ( ! empty( $_FILES['cf_file']['name'] ) && empty( $_FILES['cf_file']['error'] ) ) {
-		if ( (int) $_FILES['cf_file']['size'] <= 2 * 1024 * 1024 ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-			$upload = wp_handle_upload(
-				$_FILES['cf_file'],
-				array( 'test_form' => false, 'mimes' => array( 'jpg|jpeg' => 'image/jpeg', 'pdf' => 'application/pdf' ) )
-			);
-			if ( is_array( $upload ) && empty( $upload['error'] ) && ! empty( $upload['file'] ) ) {
-				// Move the file out of the public uploads folder into a folder the web server refuses to serve.
-				$private = anthropos_private_upload_dir();
-				$kept    = $upload['file'];
-				if ( '' !== $private ) {
-					$target = $private . '/' . wp_generate_password( 12, false ) . '-' . basename( $upload['file'] );
-					if ( @rename( $upload['file'], $target ) ) {
-						$kept = $target;
-					}
-				}
-				$attachments[] = $kept;
-				$attach_url    = basename( $kept );
-				$lines[]       = "\nAttachment: attached to this email (kept on the server, not public: " . basename( $kept ) . ')';
+	// Optional JPEG or PDF, at most 2 MB. It is read straight from PHP's temporary upload and
+	// sealed with the entry; it is never saved in the website's folders.
+	$file = null;
+	if ( ! empty( $_FILES['cf_file']['tmp_name'] ) && empty( $_FILES['cf_file']['error'] )
+		&& is_uploaded_file( $_FILES['cf_file']['tmp_name'] ) && (int) $_FILES['cf_file']['size'] <= 2 * 1024 * 1024 ) {
+		$check = wp_check_filetype_and_ext( $_FILES['cf_file']['tmp_name'], $_FILES['cf_file']['name'],
+			array( 'jpg|jpeg' => 'image/jpeg', 'pdf' => 'application/pdf' ) );
+		if ( ! empty( $check['type'] ) ) {
+			$bytes = file_get_contents( $_FILES['cf_file']['tmp_name'] );
+			if ( false !== $bytes ) {
+				$file = array(
+					'name' => sanitize_file_name( $_FILES['cf_file']['name'] ),
+					'type' => $check['type'],
+					'b64'  => base64_encode( $bytes ),
+				);
 			}
-		} else {
-			$lines[] = "\n(Attachment was over 2 MB and was not accepted.)";
 		}
 	}
 
-	$to      = anthropos_consult_email();
-	$subject = '[' . $score . '] Consultation: ' . $pick( 'segment' ) . ' / ' . $pick( 'pain' ) . ' (' . $name . ')';
-	$headers = array( 'Reply-To: ' . $name . ' <' . $email . '>' );
-	wp_mail( $to, $subject, implode( "\n", $lines ), $headers, $attachments );
-
-	// Optionally push the structured lead to an automation webhook (n8n -> Google Sheet, etc.).
-	$hook = trim( (string) anthropos_lead_webhook_url() );
-	if ( '' !== $hook ) {
-		$payload = array(
-			'received'   => current_time( 'mysql' ),
-			'priority'   => $score,
-			'name'       => $name,
-			'business'   => $biz,
-			'email'      => $email,
-			'phone'      => $phone,
-			'segment'    => $pick( 'segment' ),
-			'size'       => $pick( 'size' ),
-			'pain'       => $pick( 'pain' ),
-			'goal'       => $pick( 'goal' ),
-			'leads'      => $pick( 'leads' ),
-			'reply'      => $pick( 'reply' ),
-			'website'    => $pick( 'website' ),
-			'tools'      => $pick( 'tools' ),
-			'budget'     => $pick( 'budget' ),
-			'urgency'    => $pick( 'urgency' ),
-			'market'     => $pick( 'market' ),
-			'notes'      => $notes,
-			'attachment' => $attach_url,
-			'source'     => home_url( '/' ),
-		);
-		wp_remote_post( $hook, array(
-			'timeout'  => 8,
-			'blocking' => false,
-			'headers'  => array( 'Content-Type' => 'application/json' ),
-			'body'     => wp_json_encode( $payload ),
-		) );
+	$payload = anthropos_intake_payload(
+		'consultation',
+		array(
+			'name'     => substr( $name, 0, 120 ),
+			'email'    => $email,
+			'phone'    => substr( $phone, 0, 40 ),
+			'business' => substr( $biz, 0, 160 ),
+			'segment'  => $pick( 'segment' ),
+			'answers'  => $answers,
+			'notes'    => substr( $notes, 0, 5000 ),
+		),
+		$back,
+		'I agree to be contacted about my enquiry, and I have read the privacy policy.',
+		array_filter( array( 'priority' => $score, 'file' => $file ) )
+	);
+	$result = anthropos_intake_submit( $payload );
+	if ( 'failed' === $result ) {
+		wp_safe_redirect( add_query_arg( 'consult', 'error', $back ) . '#cta' );
+		exit;
 	}
+	anthropos_intake_notify( 'Consultation questionnaire', $result, ucfirst( strtolower( $score ) ) . ' priority' );
 
 	wp_safe_redirect( add_query_arg( 'consult', 'sent', $back ) . '#cta' );
 	exit;
 }
 add_action( 'admin_post_nopriv_anthropos_consult', 'anthropos_handle_consultation' );
 add_action( 'admin_post_anthropos_consult', 'anthropos_handle_consultation' );
-
-/**
- * Folder for files sent with the consultation form. It sits inside uploads but the web
- * server refuses every request for it (.htaccess), so a file cannot be opened by its address.
- * Returns '' if the folder cannot be made.
- */
-function anthropos_private_upload_dir() {
-	$up = wp_upload_dir();
-	if ( empty( $up['basedir'] ) ) { return ''; }
-	$dir = trailingslashit( $up['basedir'] ) . 'anthropos-private';
-	if ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) { return ''; }
-	if ( ! file_exists( $dir . '/.htaccess' ) ) {
-		@file_put_contents( $dir . '/.htaccess', "Require all denied\nDeny from all\n" );
-	}
-	if ( ! file_exists( $dir . '/index.php' ) ) {
-		@file_put_contents( $dir . '/index.php', "<?php\n// Silence.\n" );
-	}
-	return $dir;
-}
 
 /** Floating WhatsApp button (only shown once a number is configured). */
 function anthropos_whatsapp_float() {

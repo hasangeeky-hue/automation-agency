@@ -1,24 +1,18 @@
 <?php
 /**
- * Contact form (v6.1).
+ * Contact form (v6.4).
  *
  * The form itself is static HTML on /contact/ (redesign/pages/contact.html).
- * This file receives it: it checks the message, saves it as a private
- * "Contact message" in WordPress, emails it, and fires a hook so later
- * automation (a Twilio or n8n step) can react without touching this file.
- * Saved messages are deleted automatically after 12 months, as the privacy
- * policy says.
+ * This file receives it, checks it, and hands it to inc/intake.php, which seals
+ * it and delivers it to our own server. Since v6.4 the website keeps no copy.
+ * The "Contact messages" type below stays registered only so that messages saved
+ * by older versions can be moved to the server and deleted (see intake.php).
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** Where contact messages are emailed. */
 function anthropos_contact_email() {
 	return apply_filters( 'anthropos_contact_email', 'contact@anthropos-automation.com' );
-}
-
-/** Optional address that receives every message as JSON ('' = off). */
-function anthropos_contact_webhook_url() {
-	return apply_filters( 'anthropos_contact_webhook_url', '' );
 }
 
 /** How many months a saved message is kept. */
@@ -109,68 +103,25 @@ function anthropos_handle_contact() {
 	}
 	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 
-	$lines = array(
-		'Name:     ' . $name,
-		'Business: ' . ( '' !== $biz ? $biz : '-' ),
-		'Email:    ' . $email,
-		'Phone:    ' . ( '' !== $phone ? $phone : '-' ),
-		'Topic:    ' . ( '' !== $topic ? $topic : '-' ),
-		'',
-		'Message:',
-		$message,
-	);
-	$body = implode( "\n", $lines );
-
-	$post_id = wp_insert_post( array(
-		'post_type'    => 'aa_contact',
-		'post_status'  => 'private',
-		'post_title'   => $name . ( '' !== $biz ? ', ' . $biz : '' ),
-		'post_content' => $body,
-	) );
-	if ( $post_id && ! is_wp_error( $post_id ) ) {
-		update_post_meta( $post_id, 'ct_name', $name );
-		update_post_meta( $post_id, 'ct_email', $email );
-		update_post_meta( $post_id, 'ct_phone', $phone );
-		update_post_meta( $post_id, 'ct_business', $biz );
-		update_post_meta( $post_id, 'ct_topic', $topic );
-		update_post_meta( $post_id, 'ct_consent_at', gmdate( 'c' ) );
-	} else {
-		$post_id = 0;
-	}
-
-	$mailed = wp_mail(
-		anthropos_contact_email(),
-		'Contact form: ' . $name . ( '' !== $topic ? ' (' . $topic . ')' : '' ),
-		$body . "\n\nSent from " . home_url( '/contact/' ) . "\n",
-		array( 'Reply-To: ' . $email )
-	);
-
-	$entry = array(
-		'id'       => (int) $post_id,
-		'received' => gmdate( 'c' ),
+	$fields = array(
 		'name'     => $name,
 		'business' => $biz,
 		'email'    => $email,
 		'phone'    => $phone,
 		'topic'    => $topic,
 		'message'  => $message,
-		'source'   => home_url( '/contact/' ),
 	);
-	/** For later automation: fires once for every accepted contact message. */
-	do_action( 'anthropos_contact_received', $entry );
-
-	$hook = trim( (string) anthropos_contact_webhook_url() );
-	if ( '' !== $hook ) {
-		wp_remote_post( $hook, array(
-			'timeout'  => 8,
-			'blocking' => false,
-			'headers'  => array( 'Content-Type' => 'application/json' ),
-			'body'     => wp_json_encode( $entry ),
-		) );
+	$payload = anthropos_intake_payload(
+		'contact',
+		$fields,
+		home_url( '/contact/' ),
+		'I agree that Anthropos Automation uses these details to answer my message. I have read the privacy policy.'
+	);
+	$result = anthropos_intake_submit( $payload );
+	if ( 'failed' !== $result ) {
+		anthropos_intake_notify( 'Contact form', $result, '' !== $topic ? $topic : '' );
 	}
-
-	// "Sent" only if the message is safe somewhere: saved, or emailed.
-	anthropos_contact_back( ( $post_id || $mailed ) ? '1' : '0' );
+	anthropos_contact_back( 'failed' !== $result ? '1' : '0' );
 }
 add_action( 'admin_post_nopriv_anthropos_contact', 'anthropos_handle_contact' );
 add_action( 'admin_post_anthropos_contact', 'anthropos_handle_contact' );

@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ANTHROPOS_VERSION', '6.3.0' );
+define( 'ANTHROPOS_VERSION', '6.4.0' );
 
 /**
  * Never serve a STALE full-page cache for the homepage.
@@ -47,6 +47,7 @@ require_once get_template_directory() . '/inc/content-seed-batch20.php';
 require_once get_template_directory() . '/inc/content-seed-batch21.php';
 require_once get_template_directory() . '/inc/content-seed-batch22.php';
 require_once get_template_directory() . '/inc/content-seed-batch23.php';
+require_once get_template_directory() . '/inc/intake.php';
 require_once get_template_directory() . '/inc/consultation.php';
 require_once get_template_directory() . '/inc/diagrams.php';
 require_once get_template_directory() . '/inc/analytics.php';
