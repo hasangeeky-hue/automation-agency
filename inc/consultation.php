@@ -352,8 +352,6 @@ function anthropos_handle_consultation() {
 		wp_safe_redirect( add_query_arg( 'consult', 'error', $back ) . '#cta' );
 		exit;
 	}
-	anthropos_intake_notify( 'Consultation questionnaire', $result, ucfirst( strtolower( $score ) ) . ' priority' );
-
 	wp_safe_redirect( add_query_arg( 'consult', 'sent', $back ) . '#cta' );
 	exit;
 }

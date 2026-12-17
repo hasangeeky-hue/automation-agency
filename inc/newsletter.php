@@ -74,8 +74,6 @@ function anthropos_handle_newsletter() {
 		wp_safe_redirect( add_query_arg( 'nl', 'error', $back ) . '#news' );
 		exit;
 	}
-	anthropos_intake_notify( 'Newsletter sign-up', $result );
-
 	wp_safe_redirect( add_query_arg( 'nl', 'ok', $back ) . '#news' );
 	exit;
 }

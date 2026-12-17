@@ -118,9 +118,6 @@ function anthropos_handle_contact() {
 		'I agree that Anthropos Automation uses these details to answer my message. I have read the privacy policy.'
 	);
 	$result = anthropos_intake_submit( $payload );
-	if ( 'failed' !== $result ) {
-		anthropos_intake_notify( 'Contact form', $result, '' !== $topic ? $topic : '' );
-	}
 	anthropos_contact_back( 'failed' !== $result ? '1' : '0' );
 }
 add_action( 'admin_post_nopriv_anthropos_contact', 'anthropos_handle_contact' );

@@ -157,21 +157,11 @@ function anthropos_intake_submit( array $payload ) {
 	return 'queued';
 }
 
-/** A short alert to the business inbox. It names no person: the details are only on the server. */
-function anthropos_intake_notify( $what, $result, $extra = '' ) {
-	$lines = array(
-		'New entry: ' . $what . ( '' !== $extra ? ' (' . $extra . ')' : '' ) . '.',
-		'',
-		'Open it in your workspace: ' . ANTHROPOS_WORKSPACE_URL . '/forms',
-	);
-	if ( 'queued' === $result ) {
-		$lines[] = '';
-		$lines[] = 'Your server did not answer just now. The entry is sealed on the website and will be delivered automatically.';
-	}
-	$lines[] = '';
-	$lines[] = 'For privacy, this email does not contain the person\'s details.';
-	wp_mail( 'contact@anthropos-automation.com', 'New website entry: ' . $what, implode( "\n", $lines ) );
-}
+/*
+ * No email is sent from the website. The server sends the "new website entry" alert itself,
+ * through the real mailbox with SPF, DKIM and DMARC passing, so it reaches the inbox instead of Junk.
+ * A queued entry triggers its alert when it is finally delivered.
+ */
 
 /**
  * One-time move of contact messages saved by the old version of the contact form.
