@@ -3,7 +3,7 @@
  * SEO sprint, approval batch 1 (19 Dec 2026): old v5 pages answer with a 301 to their v6 page,
  * "Hello world!" goes to the bin, feeds stop being advertised and are noindex,
  * and every page reports one cookie-free visit to the Campaigns app (privacy policy, section 2).
- * Source of the map: anthropos-seo/research/redirect-map.csv. /about/ is left out until the founder decides.
+ * Source of the map: anthropos-seo/research/redirect-map.csv. /about/ goes home (founder's call, 19 Dec 2026).
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -16,6 +16,7 @@ function anthropos_seo_moved() {
 		'what-we-do/lead-tracking'                  => 'services/live-google-tracking',
 		'how-it-works'                              => 'services',
 		'results'                                   => '',
+		'about'                                     => '',
 		'free-audit'                                => 'contact',
 		'stories'                                   => 'blog',
 		'regulated-professionals'                   => 'industries/law-firms',
