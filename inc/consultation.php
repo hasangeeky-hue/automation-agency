@@ -259,10 +259,11 @@ function anthropos_consultation_modal() {
 			if(e.target.closest('[data-close-consult]')){ e.preventDefault(); close(); }
 		});
 		document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !modal.hidden){ close(); } });
-		// After a submission we land on ?consult=sent (or error) - open straight away.
+		// After a submission we land on ?consult=sent (or error) - open straight away. A booking link
+		// sent to someone (?consult=open or #book) opens it too.
 		try{
 			var p=new URLSearchParams(window.location.search).get('consult');
-			if(p==='sent'||p==='error'){ open(); }
+			if(p==='sent'||p==='error'||p==='open'||window.location.hash==='#book'){ open(); }
 		}catch(e){}
 		// Show the visitor their own timezone on the booking step.
 		var tzEl=modal.querySelector('.cf-yourtz');
