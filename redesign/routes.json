@@ -9,8 +9,8 @@
   "services": {
    "file": "services",
    "tpl": "services",
-   "title": "Ten automations, one control room | Anthropos Automation",
-   "desc": "Ten automations that all report to one control room. Switch on what you need and see what each one adds to your screen."
+   "title": "Fifteen services, one control room | Anthropos Automation",
+   "desc": "Fifteen services that all report to one control room. Switch on what you need and see what each one adds to your screen."
   },
   "services/website-in-8-hours": {
    "file": "service-web8",
@@ -30,6 +30,18 @@
    "title": "Website automation for small businesses | Anthropos Automation",
    "desc": "Your website answers every form, books appointments, updates its pages from your sheet and tells you only when a person is needed."
   },
+  "services/ai-search-visibility": {
+   "file": "service-aiseo",
+   "tpl": "servicepage",
+   "title": "AI search visibility for small businesses (AEO and GEO) | Anthropos Automation",
+   "desc": "Pages written so ChatGPT, Google AI Overviews and other AI answers can read, trust and quote your business, and a monthly check of which questions name you."
+  },
+  "services/website-rebuild": {
+   "file": "service-rebuild",
+   "tpl": "servicepage",
+   "title": "Slow website rebuild for small businesses | Anthropos Automation",
+   "desc": "Your slow, page-builder website rebuilt to load fast on a phone, keeping your pages, your addresses and your Google history. Speed measured before and after."
+  },
   "services/ad-tracking-automation": {
    "file": "service-ads",
    "tpl": "servicepage",
@@ -42,6 +54,12 @@
    "title": "Live Google tracking in plain words | Anthropos Automation",
    "desc": "Your Google Analytics and Search Console numbers, live on your dashboard, each explained in one sentence and set up with consent from the start."
   },
+  "services/marketing-reports": {
+   "file": "service-reports",
+   "tpl": "servicepage",
+   "title": "Marketing reports in plain words: CPA, ROAS and ROI | Anthropos Automation",
+   "desc": "One monthly report that tells you what every customer cost, which channel paid off and what to do next. CPA, ROAS and ROI explained as a story, not a spreadsheet."
+  },
   "services/email-automation": {
    "file": "service-email",
    "tpl": "servicepage",
@@ -53,6 +71,12 @@
    "tpl": "servicepage",
    "title": "WhatsApp automation for small businesses | Anthropos Automation",
    "desc": "An AI agent answers your business WhatsApp: common questions in seconds, bookings in the chat, reminders, and a hand-over to you when a person is needed."
+  },
+  "services/call-automation": {
+   "file": "service-calls",
+   "tpl": "servicepage",
+   "title": "Missed call automation for small businesses | Anthropos Automation",
+   "desc": "Every caller greeted with your hours and how to book, every missed caller answered by message within minutes, and every call on your dashboard."
   },
   "services/ecommerce-automation": {
    "file": "service-ecom",
@@ -71,6 +95,12 @@
    "tpl": "servicepage",
    "title": "Database automation for small businesses | Anthropos Automation",
    "desc": "Customers, orders and bookings from your spreadsheets and tools in one clean database that keeps itself up to date, inside your own accounts."
+  },
+  "services/ai-assistant-setup": {
+   "file": "service-aiset",
+   "tpl": "servicepage",
+   "title": "ChatGPT and Claude setup for small businesses | Anthropos Automation",
+   "desc": "The AI plan you already pay for, set up for your business: your instructions, your approved documents, ready-made tasks and clear data rules. Your team uses it the next day."
   },
   "industries/restaurants": {
    "file": "industry-restaurant",

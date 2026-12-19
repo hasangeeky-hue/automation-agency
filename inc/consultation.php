@@ -285,7 +285,7 @@ function anthropos_consultation_modal() {
 		var T=function(n,p){ if(window.aaTrack){ window.aaTrack(n,p); } };
 		var form=modal.querySelector('[data-cw]'), steps=form?form.querySelectorAll('.cw-step'):[], cur=1, N=steps.length;
 		// Which pack a page is about, so the pop-up opens with it already chosen.
-		var PAGE_PACK={'website-in-8-hours':'quick','seo-automation':'found','website-automation':'answer','ad-tracking-automation':'ads','live-google-tracking':'ads','email-automation':'answer','whatsapp-automation':'answer','ecommerce-automation':'shop','ecommerce-auto-setup':'shop','database-automation':'shop','online-shops':'shop'};
+		var PAGE_PACK={'website-in-8-hours':'quick','seo-automation':'found','website-automation':'answer','ad-tracking-automation':'ads','live-google-tracking':'ads','email-automation':'answer','whatsapp-automation':'answer','ecommerce-automation':'shop','ecommerce-auto-setup':'shop','database-automation':'shop','online-shops':'shop','ai-search-visibility':'found','website-rebuild':'found','marketing-reports':'ads','call-automation':'answer','ai-assistant-setup':'ai'};
 		// The pack that fits each problem, marked "Suggested for you" on step 2.
 		var SUGGEST={found:'found',ads:'ads',answer:'answer',office:'ai',start:'quick',other:'unsure'};
 		function pagePack(){

@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ANTHROPOS_VERSION', '6.4.7' );
+define( 'ANTHROPOS_VERSION', '6.4.8' );
 
 /**
  * Never serve a STALE full-page cache for the homepage.
