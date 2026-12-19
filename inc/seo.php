@@ -47,7 +47,7 @@ function anthropos_seo_moved() {
 
 function anthropos_seo_redirect() {
 	if ( is_admin() || ! function_exists( 'anthropos_rd_path' ) ) { return; }
-	$moved = anthropos_seo_moved();
+	$moved = anthropos_seo_moved() + anthropos_seo_moved_posts();
 	$path  = anthropos_rd_path();
 	if ( '' !== $path && isset( $moved[ $path ] ) ) {
 		$to = '' === $moved[ $path ] ? home_url( '/' ) : home_url( '/' . $moved[ $path ] . '/' );
@@ -101,3 +101,170 @@ function anthropos_seo_counter() {
 	<?php
 }
 add_action( 'wp_footer', 'anthropos_seo_counter', 30 );
+
+/* ---------- Approval batch 2 (19 Dec 2026): post audit, research/audit/post-audit-2026-12-19.md ---------- */
+
+/** Posts that move for good: the weaker twin of each guide/blog pair, and the 9 story pages. Old slug => new address. */
+function anthropos_seo_moved_posts() {
+	return array(
+		'blog-b2b-onboarding'               => 'guide-b2b-onboarding',
+		'blog-b2b-proposal-follow-up'       => 'guide-b2b-proposal-follow-up',
+		'blog-b2b-speed-to-lead'            => 'guide-b2b-speed-to-lead',
+		'blog-b2b-stalled-deals'            => 'guide-b2b-stalled-deals',
+		'blog-creator-audience-to-clients'  => 'guide-creator-audience-to-clients',
+		'blog-creator-course-retention'     => 'guide-creator-course-retention',
+		'blog-creator-launch-follow-up'     => 'guide-creator-launch-follow-up',
+		'blog-creator-repetitive-dms'       => 'guide-creator-repetitive-dms',
+		'blog-ecommerce-abandoned-carts'    => 'guide-ecommerce-abandoned-carts',
+		'blog-ecommerce-back-office'        => 'guide-ecommerce-back-office',
+		'blog-ecommerce-repeat-customers'   => 'guide-ecommerce-repeat-customers',
+		'blog-ecommerce-support-speed'      => 'guide-ecommerce-support-speed',
+		'blog-freelance-lead-qualification' => 'guide-freelance-lead-qualification',
+		'blog-freelance-onboarding'         => 'guide-freelance-onboarding',
+		'blog-freelance-proposal-follow-up' => 'guide-freelance-proposal-follow-up',
+		'blog-launch-automation-day-one'    => 'guide-launch-automation-day-one',
+		'blog-launch-bank-payments'         => 'guide-launch-bank-payments',
+		'blog-launch-website-brand'         => 'guide-launch-website-brand',
+		'blog-medical-after-hours-booking'  => 'guide-medical-after-hours-booking',
+		'blog-medical-missed-calls'         => 'guide-medical-missed-calls',
+		'blog-medical-no-shows'             => 'guide-medical-no-shows',
+		'blog-medical-patient-recall'       => 'guide-medical-patient-recall',
+		'blog-regulated-after-hours'        => 'guide-regulated-after-hours',
+		'blog-regulated-chasing-paperwork'  => 'guide-regulated-chasing-paperwork',
+		'blog-regulated-client-intake'      => 'guide-regulated-client-intake',
+		'blog-regulated-client-no-shows'    => 'guide-regulated-client-no-shows',
+		'blog-regulated-conflict-checks'    => 'guide-regulated-conflict-checks',
+		'blog-regulated-data-rekeying'      => 'guide-regulated-data-rekeying',
+		'blog-regulated-deadline-tracking'  => 'guide-regulated-deadline-tracking',
+		'blog-regulated-document-drafting'  => 'guide-regulated-document-drafting',
+		'blog-regulated-inbox-triage'       => 'guide-regulated-inbox-triage',
+		'blog-regulated-invoicing-payment'  => 'guide-regulated-invoicing-payment',
+		'blog-regulated-kyc-aml'            => 'guide-regulated-kyc-aml',
+		'blog-regulated-missed-calls'       => 'guide-regulated-missed-calls',
+		'blog-regulated-proposal-follow-up' => 'guide-regulated-proposal-follow-up',
+		'blog-regulated-repeat-questions'   => 'guide-regulated-repeat-questions',
+		'blog-regulated-reviews-referrals'  => 'guide-regulated-reviews-referrals',
+		'blog-regulated-scheduling'         => 'guide-regulated-scheduling',
+		'blog-regulated-secure-documents'   => 'guide-regulated-secure-documents',
+		'blog-regulated-status-updates'     => 'guide-regulated-status-updates',
+		'blog-regulated-time-capture'       => 'guide-regulated-time-capture',
+		'blog-service-booking-reminders'    => 'guide-service-booking-reminders',
+		'blog-service-missed-calls-onsite'  => 'guide-service-missed-calls-onsite',
+		'blog-service-quote-follow-up'      => 'guide-service-quote-follow-up',
+		'blog-service-reviews-repeat'       => 'guide-service-reviews-repeat',
+		'guide-freelance-late-invoices'     => 'blog-freelance-late-invoices',
+		'guide-launch-company-formation'    => 'blog-launch-company-formation',
+		'story-course-creators'             => 'industries/content-creators',
+		'story-designers-developers'        => 'industries/marketing-teams',
+		'story-doctors'                     => 'industries/medical-practices',
+		'story-home-services'               => 'services',
+		'story-lawyers'                     => 'industries/law-firms',
+		'story-saas-implementation'         => 'services',
+		'story-shopify-stores'              => 'industries/online-shops',
+		'story-tax-consultants'             => 'industries/tax-advisers',
+		'story-therapists'                  => 'industries/medical-practices',
+	);
+}
+
+/**
+ * Exact text fixes inside post content: invented "estimated X-Y%" claims rewritten without the figure,
+ * and diagram labels without arrows, middle dots or capitals. Slug => array( pattern => replacement ).
+ * Patterns are regular expressions; "-" in a range may be stored as a hyphen, an en dash or an entity.
+ */
+function anthropos_seo_content_fixes() {
+	$r = '(?:-|\x{2013}|&#8211;|&ndash;)';
+	return array(
+		'guide-reply-comments-dms-your-voice' => array(
+			'/Fast, personal replies to inbound messages can lift conversion from those contacts by an estimated 20' . $r . '30%\./u'
+				=> 'Fast, personal replies keep those contacts talking to you instead of moving on to someone else.',
+		),
+		'guide-lead-to-nurture-handoff' => array(
+			'/Businesses that follow up in minutes instead of hours often convert leads at a rate that is estimated to be 20' . $r . '40% higher\./u'
+				=> 'Research published in Harvard Business Review (2011) found that online leads contacted within an hour were about seven times more likely to qualify than leads contacted later.',
+		),
+		'guide-multistakeholder-deal-nurture' => array(
+			'/ often shortens the sales cycle by an estimated 20' . $r . '30% by removing the silent gaps\./u'
+				=> ' keeps the deal moving by removing the silent gaps.',
+		),
+		'guide-one-trigger-every-channel' => array(
+			'/Teams that automate cross-channel sending often cut campaign setup time by an estimated 30' . $r . '50%\./u'
+				=> 'Teams that automate cross-channel sending set a campaign up once instead of once per channel.',
+		),
+		'guide-quote-to-booking-engine' => array(
+			'/ often lifts the close rate by an estimated 30' . $r . '50%, purely by rescuing deals that would have gone silent\./u'
+				=> ' rescues deals that would otherwise have gone silent.',
+		),
+		'guide-law-firm-lead-generation-automation' => array(
+			'/call (?:\x{00b7}|&middot;|&#183;) form (?:\x{00b7}|&middot;|&#183;) WhatsApp/u' => 'call, form or WhatsApp',
+		),
+		'guide-30-day-automation-rollout' => array(
+			'/WEEK 1 (?:\x{00b7}|&middot;|&#183;) MAP/u'   => 'Week 1: map',
+			'/WEEK 2 (?:\x{00b7}|&middot;|&#183;) BUILD/u' => 'Week 2: build',
+			'/WEEK 3 (?:\x{00b7}|&middot;|&#183;) WIRE/u'  => 'Week 3: wire',
+			'/WEEK 4/u'                                      => 'Week 4',
+		),
+		'guide-lead-qualification-routing' => array(
+			'/ (?:\x{2192}|&rarr;|&#8594;) /u' => ': ',
+		),
+	);
+}
+
+/**
+ * Runs once, in small steps: moves the redirected posts to draft and applies the content fixes.
+ * Written straight to the database, because wp_update_post() on a visitor's request would run the
+ * HTML filter and strip the diagrams. The old status and content are kept in post meta for undo.
+ */
+function anthropos_seo_batch2_apply() {
+	if ( get_option( 'anthropos_seo_batch2' ) ) { return; }
+	global $wpdb;
+	$work = 0;
+	foreach ( array_keys( anthropos_seo_moved_posts() ) as $slug ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( ! $post || 'publish' !== $post->post_status ) { continue; }
+		if ( $work >= 20 ) { return; }
+		add_post_meta( $post->ID, '_anthropos_status_before_batch2', 'publish', true );
+		$wpdb->update( $wpdb->posts, array( 'post_status' => 'draft' ), array( 'ID' => $post->ID ) );
+		clean_post_cache( $post->ID );
+		$work++;
+	}
+	foreach ( anthropos_seo_content_fixes() as $slug => $fixes ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( ! $post || get_post_meta( $post->ID, '_anthropos_content_before_batch2', true ) ) { continue; }
+		if ( $work >= 20 ) { return; }
+		$new = preg_replace( array_keys( $fixes ), array_values( $fixes ), $post->post_content );
+		if ( null === $new || $new === $post->post_content ) { continue; }
+		add_post_meta( $post->ID, '_anthropos_content_before_batch2', wp_slash( $post->post_content ), true );
+		$wpdb->update( $wpdb->posts, array( 'post_content' => $new ), array( 'ID' => $post->ID ) );
+		clean_post_cache( $post->ID );
+		$work++;
+	}
+	update_option( 'anthropos_seo_batch2', gmdate( 'c' ), true );
+}
+add_action( 'init', 'anthropos_seo_batch2_apply', 25 );
+
+/** Long dashes out of what readers see: a range keeps a hyphen, any other dash becomes a comma. */
+function anthropos_seo_undash( $s ) {
+	$d = '(?:\x{2013}|\x{2014}|&#8211;|&#8212;|&ndash;|&mdash;)';
+	$s = preg_replace( '/(\d)\s*' . $d . '\s*(\d)/u', '$1-$2', (string) $s );
+	$s = preg_replace( '/\s*' . $d . '\s*/u', ', ', $s );
+	return str_replace( array( ', ,', ' ,', ',,' ), array( ',', ',', ',' ), $s );
+}
+
+/** Post titles: no second "| Anthropos" (it is stored in the titles), no long dashes. */
+function anthropos_seo_clean_title( $title, $id = 0 ) {
+	if ( is_admin() ) { return $title; }
+	if ( ! $id || 'post' !== get_post_type( $id ) ) { return $title; }
+	$title = preg_replace( '/\s*\|\s*Anthropos\s*$/u', '', (string) $title );
+	return anthropos_seo_undash( $title );
+}
+add_filter( 'the_title', 'anthropos_seo_clean_title', 20, 2 );
+add_filter( 'single_post_title', function ( $title, $post = null ) {
+	return ( $post && 'post' === get_post_type( $post ) ) ? anthropos_seo_clean_title( $title ) : $title;
+}, 20, 2 );
+
+/** Post text and excerpts: no long dashes. Runs after wptexturize, which turns " - " into a dash. */
+function anthropos_seo_clean_text( $text ) {
+	return ( ! is_admin() && 'post' === get_post_type() ) ? anthropos_seo_undash( $text ) : $text;
+}
+add_filter( 'the_content', 'anthropos_seo_clean_text', 20 );
+add_filter( 'get_the_excerpt', 'anthropos_seo_clean_text', 20 );
