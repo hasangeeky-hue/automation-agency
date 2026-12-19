@@ -161,7 +161,20 @@ function anthropos_consent_banner() {
 			if(t){
 				var v=t.getAttribute('data-cc');
 				if(v==='accept'){ set('granted'); try{ if(window.aaLoadTags){ window.aaLoadTags(); } }catch(err){} }
-				else { set('denied'); try{ if(window.gtag){ gtag('consent','update',{analytics_storage:'denied'}); } }catch(err){} }
+				else {
+					set('denied');
+					try{ if(window.gtag){ gtag('consent','update',{analytics_storage:'denied'}); } }catch(err){}
+					// Withdrawn consent: remove the Analytics cookies an earlier "accept" left behind.
+					try{
+						var host=location.hostname.replace(/^www\./,'');
+						document.cookie.split(';').forEach(function(c){
+							var n=c.split('=')[0].trim();
+							if(/^_ga(_|$)|^_gid$|^_gat/.test(n)){
+								['', '; domain=.'+host, '; domain='+host].forEach(function(d){ document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+d; });
+							}
+						});
+					}catch(err){}
+				}
 				b.hidden=true;
 			}
 			if(e.target.closest('[data-cc-open]')){ e.preventDefault(); b.hidden=false; }
