@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ANTHROPOS_VERSION', '6.5.4' );
+define( 'ANTHROPOS_VERSION', '6.5.5' );
 
 /**
  * Never serve a STALE full-page cache for the homepage.
@@ -195,6 +195,7 @@ function anthropos_meta_description( $post = null ) {
 		$d = wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
 	}
 	$d = trim( preg_replace( '/\s+/', ' ', $d ) );
+	if ( 'post' === $post->post_type && function_exists( 'anthropos_seo_undash' ) ) { $d = anthropos_seo_undash( $d ); }
 	if ( function_exists( 'mb_strlen' ) && mb_strlen( $d ) > 158 ) {
 		$d = rtrim( mb_substr( $d, 0, 155 ) ) . '…';
 	}

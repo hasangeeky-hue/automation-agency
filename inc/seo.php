@@ -259,7 +259,8 @@ function anthropos_seo_clean_title( $title, $id = 0 ) {
 }
 add_filter( 'the_title', 'anthropos_seo_clean_title', 20, 2 );
 add_filter( 'single_post_title', function ( $title, $post = null ) {
-	return ( $post && 'post' === get_post_type( $post ) ) ? anthropos_seo_clean_title( $title ) : $title;
+	$post = get_post( $post );
+	return ( $post && 'post' === $post->post_type ) ? anthropos_seo_clean_title( $title, $post->ID ) : $title;
 }, 20, 2 );
 
 /** Post text and excerpts: no long dashes. Runs after wptexturize, which turns " - " into a dash. */
