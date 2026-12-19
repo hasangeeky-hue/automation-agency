@@ -47,7 +47,7 @@ function anthropos_seo_moved() {
 
 function anthropos_seo_redirect() {
 	if ( is_admin() || ! function_exists( 'anthropos_rd_path' ) ) { return; }
-	$moved = anthropos_seo_moved() + anthropos_seo_moved_posts();
+	$moved = anthropos_seo_moved() + anthropos_seo_moved_posts() + anthropos_seo_moved_price();
 	$path  = anthropos_rd_path();
 	if ( '' !== $path && isset( $moved[ $path ] ) ) {
 		$to = '' === $moved[ $path ] ? home_url( '/' ) : home_url( '/' . $moved[ $path ] . '/' );
@@ -269,3 +269,87 @@ function anthropos_seo_clean_text( $text ) {
 }
 add_filter( 'the_content', 'anthropos_seo_clean_text', 20 );
 add_filter( 'get_the_excerpt', 'anthropos_seo_clean_text', 20 );
+
+/* ---------- Approval batch 3 (19 Dec 2026): one competitor price monitoring article ---------- */
+
+define( 'ANTHROPOS_PRICE_MAIN', 'how-online-shops-automate-competitor-price-monitoring-without-a-full-time-analyst' );
+define( 'ANTHROPOS_PRICE_PRICEFY', 'pricefy-alternative-done-for-you-competitor-price-monitoring-that-follows-up-for-you' );
+
+/** The 9 price monitoring posts merged into the main article or the Pricefy comparison. */
+function anthropos_seo_moved_price() {
+	return array(
+		'how-automated-competitor-price-monitoring-works-for-online-shops'          => ANTHROPOS_PRICE_MAIN,
+		'ecommerce-competitor-sale-monitoring-a-starter-guide-for-online-shops'     => ANTHROPOS_PRICE_MAIN,
+		'ecommerce-competitor-sale-monitoring-a-practical-starter-guide'            => ANTHROPOS_PRICE_MAIN,
+		'ecommerce-competitor-promotions-monitoring-a-practical-starter-guide'      => ANTHROPOS_PRICE_MAIN,
+		'ecommerce-competitor-promotions-tracking-a-starter-guide-for-online-shops' => ANTHROPOS_PRICE_MAIN,
+		'guide-ecommerce-competitor-price-monitoring'                               => ANTHROPOS_PRICE_MAIN,
+		'guide-competitor-price-screening-247'                                      => ANTHROPOS_PRICE_MAIN,
+		'blog-competitor-price-monitoring-explained'                                => ANTHROPOS_PRICE_MAIN,
+		'pricefy-alternative-done-for-you-competitor-price-monitoring-that-actually-follows-up' => ANTHROPOS_PRICE_PRICEFY,
+	);
+}
+
+/**
+ * Runs once: new text for the main article (from redesign/posts/competitor-price-monitoring.html),
+ * Pricefy's prices and rating out of the comparison, the 9 merged posts to draft.
+ * Written straight to the database (see batch 2); every old title, text and excerpt is kept in post meta.
+ */
+function anthropos_seo_batch3_apply() {
+	if ( get_option( 'anthropos_seo_batch3' ) ) { return; }
+	global $wpdb;
+	$now = current_time( 'mysql' );
+	$gmt = current_time( 'mysql', 1 );
+
+	$main = get_page_by_path( ANTHROPOS_PRICE_MAIN, OBJECT, 'post' );
+	$file = get_template_directory() . '/redesign/posts/competitor-price-monitoring.html';
+	if ( $main && ! get_post_meta( $main->ID, '_anthropos_before_batch3', true ) && is_readable( $file ) ) {
+		$html = (string) file_get_contents( $file );
+		if ( strlen( $html ) > 2000 ) {
+			add_post_meta( $main->ID, '_anthropos_before_batch3', wp_slash( wp_json_encode( array(
+				'title' => $main->post_title, 'content' => $main->post_content, 'excerpt' => $main->post_excerpt,
+			) ) ), true );
+			$wpdb->update( $wpdb->posts, array(
+				'post_title'        => 'How online shops automate competitor price monitoring without a full-time analyst',
+				'post_content'      => $html,
+				'post_excerpt'      => 'How a small online shop can watch competitor prices, sales and stock automatically, set safe rules, and act within minutes, without hiring an analyst.',
+				'post_modified'     => $now,
+				'post_modified_gmt' => $gmt,
+			), array( 'ID' => $main->ID ) );
+			clean_post_cache( $main->ID );
+		}
+	}
+
+	$pricefy = get_page_by_path( ANTHROPOS_PRICE_PRICEFY, OBJECT, 'post' );
+	if ( $pricefy && ! get_post_meta( $pricefy->ID, '_anthropos_before_batch3', true ) ) {
+		$new = preg_replace( array(
+			'/\s*Based on the pricing published on their own site,.*?across 4 reviews\./su',
+			'/That is the honest picture\. A small number of public reviews.*?to lean on yet\.\s*/su',
+			'/<li>\s*Published prices from \$37 up to \$189\.\s*<\/li>/u',
+			'/<li>\s*Google rating of 3 across 4 reviews\.\s*<\/li>/u',
+		), '', $pricefy->post_content );
+		if ( null !== $new && $new !== $pricefy->post_content ) {
+			add_post_meta( $pricefy->ID, '_anthropos_before_batch3', wp_slash( wp_json_encode( array( 'content' => $pricefy->post_content ) ) ), true );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $new, 'post_modified' => $now, 'post_modified_gmt' => $gmt ), array( 'ID' => $pricefy->ID ) );
+			clean_post_cache( $pricefy->ID );
+		}
+	}
+
+	foreach ( array_keys( anthropos_seo_moved_price() ) as $slug ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( ! $post || 'publish' !== $post->post_status ) { continue; }
+		add_post_meta( $post->ID, '_anthropos_status_before_batch3', 'publish', true );
+		$wpdb->update( $wpdb->posts, array( 'post_status' => 'draft' ), array( 'ID' => $post->ID ) );
+		clean_post_cache( $post->ID );
+	}
+	update_option( 'anthropos_seo_batch3', gmdate( 'c' ), true );
+}
+add_action( 'init', 'anthropos_seo_batch3_apply', 26 );
+
+/** A shorter browser-tab title for the main price article than its long heading. */
+add_filter( 'pre_get_document_title', function ( $title ) {
+	if ( is_single( ANTHROPOS_PRICE_MAIN ) ) {
+		return 'Competitor price monitoring for online shops, automated | Anthropos Automation';
+	}
+	return $title;
+}, 30 );
