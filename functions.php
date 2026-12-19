@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ANTHROPOS_VERSION', '6.5.1' );
+define( 'ANTHROPOS_VERSION', '6.5.2' );
 
 /**
  * Never serve a STALE full-page cache for the homepage.
@@ -54,6 +54,7 @@ require_once get_template_directory() . '/inc/analytics.php';
 require_once get_template_directory() . '/inc/newsletter.php';
 require_once get_template_directory() . '/inc/redesign.php';
 require_once get_template_directory() . '/inc/contact.php';
+require_once get_template_directory() . '/inc/seo.php';
 
 /**
  * Stop WordPress from silently switching to the default theme if it ever thinks
