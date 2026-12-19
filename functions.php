@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ANTHROPOS_VERSION', '6.4.8' );
+define( 'ANTHROPOS_VERSION', '6.4.9' );
 
 /**
  * Never serve a STALE full-page cache for the homepage.
@@ -289,50 +289,66 @@ function anthropos_llms_txt() {
 	$home = home_url( '/' );
 	$name = wp_strip_all_tags( get_bloginfo( 'name' ) );
 
+	// A title as a reader sees it: entities decoded, the "| Anthropos" suffix gone.
+	$clean = function ( $t ) {
+		$t = html_entity_decode( wp_strip_all_tags( (string) $t ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$t = preg_replace( '/\s*\|\s*Anthropos( Automation)?\s*$/u', '', $t );
+		return trim( str_replace( array( '[', ']' ), array( '(', ')' ), $t ) );
+	};
+
 	$out  = "# Anthropos Automation\n\n";
-	$out .= "> We build small businesses a private control room: a dashboard, AI agents and a database that run the repeat work while the owner stays in charge. Serving the US, UK and EU.\n\n";
-	$out .= "Anthropos Automation (Anthropos Automation Service LLC) builds small-business and e-commerce owners a control room: one dashboard, AI agents and a database that take bookings, answer customers, track ads and keep records in order. Ten automations report to the same dashboard: website in under 8 hours, SEO automation, website automation, ad tracking automation, live Google tracking, email automation, WhatsApp automation, e-commerce automation, e-commerce auto-setup and database automation. Everything is built inside the client's own accounts; the dashboard, the data and the accounts belong to the client. Agents only do what the owner allows, anything sensitive waits for the owner's yes, and agents never give medical, legal, tax or financial advice. A single automation can be running in one to two weeks; most complete systems go live in about four weeks. The first step is a free 30-minute consultation. No price list is published.\n\n";
+	$out .= "> Anthropos Automation builds small businesses and online shops a control room: one dashboard, AI agents and a database that take on the repeat work, while the owner stays in charge. Serving the United States, Canada, the United Kingdom and Europe.\n\n";
+	$out .= "Anthropos Automation (Anthropos Automation Service LLC) offers fifteen services that all report to the same dashboard, grouped by the problem they solve:\n\n";
+	$out .= "- Nobody finds my business: website in under 8 hours, website rebuild and speed, SEO automation, AI search visibility (AEO and GEO).\n";
+	$out .= "- I pay for ads and cannot see what they bring: ad tracking automation, live Google tracking, marketing reports (CPA, ROAS and ROI explained in plain words).\n";
+	$out .= "- I cannot answer everyone in time: website automation, email automation, WhatsApp automation, call automation.\n";
+	$out .= "- The back office eats my evenings: e-commerce automation, e-commerce auto-setup, database automation, AI assistant setup (ChatGPT or Claude set up for the business).\n\n";
+	$out .= "Everything is built inside the client's own accounts; the dashboard, the data and the accounts belong to the client. Agents only do what the owner allows, anything sensitive waits for the owner's yes, and agents never give medical, legal, tax or financial advice. In medical practices the agents do not book appointments or touch patient records. The first step is a free consultation. No price list is published.\n\n";
 
-	$out .= "## Services and industries\n";
-	$rd   = anthropos_rd_data();
+	$rd       = anthropos_rd_data();
+	$services = '';
+	$inds     = '';
+	$other    = '';
 	foreach ( $rd['routes'] as $rd_path => $rd_page ) {
-		$rd_title = isset( $rd_page['title'] ) ? (string) $rd_page['title'] : (string) $rd_path;
-		$rd_title = trim( str_replace( '| Anthropos Automation', '', $rd_title ) );
-		$out     .= "- [" . wp_strip_all_tags( $rd_title ) . "](" . home_url( '/' . $rd_path . '/' ) . ")\n";
+		$rd_title = $clean( isset( $rd_page['title'] ) ? $rd_page['title'] : $rd_path );
+		$rd_desc  = isset( $rd_page['desc'] ) ? $clean( $rd_page['desc'] ) : '';
+		$line     = '- [' . $rd_title . '](' . home_url( '/' . $rd_path . '/' ) . ')' . ( '' !== $rd_desc ? ': ' . $rd_desc : '' ) . "\n";
+		if ( 0 === strpos( $rd_path, 'services' ) ) { $services .= $line; }
+		elseif ( 0 === strpos( $rd_path, 'industries/' ) ) { $inds .= $line; }
+		else { $other .= '- [' . $rd_title . '](' . home_url( '/' . $rd_path . '/' ) . ")\n"; }
 	}
+	$out .= "## Services\n" . $services;
+	if ( '' !== $inds ) { $out .= "\n## Industries\n" . $inds; }
 
-	$guides = get_posts( array(
-		'post_type'      => 'post',
-		'posts_per_page' => 60,
-		'orderby'        => 'title',
-		'order'          => 'ASC',
-		'tax_query'      => array( array( 'taxonomy' => 'ao_type', 'field' => 'slug', 'terms' => 'guide' ) ),
-	) );
-	if ( $guides ) {
-		$out .= "\n## Guides\n";
-		foreach ( $guides as $g ) { $out .= "- [" . wp_strip_all_tags( get_the_title( $g ) ) . "](" . get_permalink( $g ) . ")\n"; }
-	}
+	$list = function ( $type ) use ( $clean ) {
+		$posts = get_posts( array(
+			'post_type'        => 'post',
+			'post_status'      => 'publish',
+			'posts_per_page'   => -1,
+			'orderby'          => 'title',
+			'order'            => 'ASC',
+			'suppress_filters' => false,
+			'tax_query'        => array( array( 'taxonomy' => 'ao_type', 'field' => 'slug', 'terms' => $type ) ),
+		) );
+		$s = '';
+		foreach ( $posts as $p ) { $s .= '- [' . $clean( get_the_title( $p ) ) . '](' . get_permalink( $p ) . ")\n"; }
+		return $s;
+	};
+	$guides = $list( 'guide' );
+	if ( '' !== $guides ) { $out .= "\n## Guides\n" . $guides; }
 
-	$blogs = get_posts( array(
-		'post_type'      => 'post',
-		'posts_per_page' => 40,
-		'orderby'        => 'title',
-		'order'          => 'ASC',
-		'tax_query'      => array( array( 'taxonomy' => 'ao_type', 'field' => 'slug', 'terms' => 'blog' ) ),
-	) );
-	if ( $blogs ) {
-		$out .= "\n## Articles\n";
-		foreach ( $blogs as $b ) { $out .= "- [" . wp_strip_all_tags( get_the_title( $b ) ) . "](" . get_permalink( $b ) . ")\n"; }
-	}
-
-	$about = get_page_by_path( 'about' );
+	$out .= "\n## Key pages\n";
+	$out .= '- [Book a free consultation](' . home_url( '/contact/' ) . ")\n";
 	$faq   = get_page_by_path( 'faq' );
-	$out  .= "\n## Key pages\n";
-	if ( $about ) { $out .= "- [About Anthropos](" . get_permalink( $about ) . ")\n"; }
-	if ( $faq )   { $out .= "- [FAQ](" . get_permalink( $faq ) . ")\n"; }
-	$out .= "- [Guides library](" . home_url( '/guides/' ) . ")\n";
-	$out .= "- [Book a free consultation](" . home_url( '/contact/' ) . ")\n";
-	$out .= "\n## Contact\n- Email: contact@anthropos-automation.com\n";
+	$about = get_page_by_path( 'about' );
+	if ( $faq ) { $out .= '- [FAQ](' . get_permalink( $faq ) . ")\n"; }
+	if ( $about ) { $out .= '- [About Anthropos](' . get_permalink( $about ) . ")\n"; }
+	$out .= '- [Guides library](' . home_url( '/guides/' ) . ")\n";
+	$out .= '- [Blog](' . home_url( '/blog/' ) . ")\n";
+
+	$blogs = $list( 'blog' );
+	$out  .= "\n## Optional\n" . $blogs . $other;
+	$out  .= "\n## Contact\n- Email: contact@anthropos-automation.com\n- Website: " . home_url( '/' ) . "\n";
 
 	echo $out; // phpcs:ignore WordPress.Security.EscapeOutput -- plain-text llms.txt
 	exit;
@@ -495,11 +511,38 @@ function anthropos_schema_organization() {
 }
 add_action( 'wp_head', 'anthropos_schema_organization', 2 );
 
-/* robots.txt: WordPress core already appends the wp-sitemap.xml line to the
- * virtual robots.txt, so we no longer add it here (doing so produced a
- * duplicate Sitemap: line). Core's default also allows AI/answer-engine
- * crawlers (GPTBot, PerplexityBot, Google-Extended, etc.), which we WANT for
- * AEO/GEO, so nothing to block. */
+/**
+ * robots.txt, written in full (it replaces core's default, so there is exactly
+ * one Sitemap line). Every crawler is welcome, search engines and AI answer
+ * engines alike (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot,
+ * Google-Extended...), because being found and quoted is the goal (SEO, AEO,
+ * GEO). Only the admin area, the login page and internal search results, which
+ * are endless and thin, stay out. CSS, JS and images stay crawlable so Google
+ * can render the pages.
+ */
+function anthropos_robots_txt( $output, $public ) {
+	if ( ! $public ) { return $output; } // "Discourage search engines" is on: keep core's block.
+	$home = untrailingslashit( home_url() );
+	$out  = "# Anthropos Automation\n";
+	$out .= "# Search engines and AI answer engines are welcome.\n";
+	$out .= "# A plain map of the site for AI tools: " . $home . "/llms.txt\n\n";
+	$out .= "User-agent: *\n";
+	$out .= "Disallow: /wp-admin/\n";
+	$out .= "Allow: /wp-admin/admin-ajax.php\n";
+	$out .= "Disallow: /wp-login.php\n";
+	$out .= "Disallow: /?s=\n";
+	$out .= "Disallow: /search/\n";
+	$out .= "Disallow: /*?replytocom=\n\n";
+	$out .= "Sitemap: " . $home . "/wp-sitemap.xml\n";
+	return $out;
+}
+add_filter( 'robots_txt', 'anthropos_robots_txt', 999, 2 );
+
+/** The users sitemap only lists login names: no value to search, and it shows who can sign in. */
+function anthropos_sitemap_no_users( $provider, $name ) {
+	return 'users' === $name ? false : $provider;
+}
+add_filter( 'wp_sitemaps_add_provider', 'anthropos_sitemap_no_users', 10, 2 );
 
 /**
  * The typefaces are served from this website since v6.2 (assets/fonts/), so no
