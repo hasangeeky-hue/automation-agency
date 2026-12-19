@@ -60,14 +60,39 @@ function anthropos_lead_score( $urgency, $budget ) {
 }
 
 /**
- * The qualification questions. All multiple-choice so nobody gets bored and
- * every answer is a clean, filterable value we can segment on. One free-text
- * box at the end for anything else. 'type' is radio (pick one) or checkbox
- * (pick any); 'req' marks a required field.
+ * The questions, in four short steps. All multiple-choice, so every answer is a clean value
+ * we can segment on. 'step' places a question (1 to 3, or 'more' for the optional ones on the
+ * last step); 'keys' are short codes for the options, used to suggest a pack and sent to GA4
+ * instead of the wording. 'type' is radio or checkbox; 'req' marks a required question.
  */
 function anthropos_consultation_fields() {
 	return array(
-		array( 'key' => 'segment', 'type' => 'radio', 'req' => true,
+		array( 'key' => 'pain', 'type' => 'radio', 'req' => true, 'step' => 1,
+			'label' => 'What is getting in your way?',
+			'opts'  => array(
+				'Nobody finds my business',
+				'I pay for ads and cannot see what they bring',
+				'I cannot answer everyone in time',
+				'The back office eats my evenings',
+				'I am starting out and need a website',
+				'Something else',
+			),
+			'keys'  => array( 'found', 'ads', 'answer', 'office', 'start', 'other' ),
+		),
+		array( 'key' => 'goal', 'type' => 'radio', 'req' => true, 'step' => 2,
+			'label' => 'What would help most?',
+			'opts'  => array(
+				'Quick Website: a website live in 8 hours',
+				'Get Found: on Google and in AI answers',
+				'See What Your Ads Bring: tracking and plain reports',
+				'Answer Every Customer: email, WhatsApp and calls',
+				'Run Your Shop: orders, stock and customers',
+				'Put Your AI to Work: your own AI set up for you',
+				'Not sure yet, please advise me',
+			),
+			'keys'  => array( 'quick', 'found', 'ads', 'answer', 'shop', 'ai', 'unsure' ),
+		),
+		array( 'key' => 'segment', 'type' => 'radio', 'req' => true, 'step' => 3,
 			'label' => 'Which best describes your business?',
 			'opts'  => array(
 				'Law, finance or tax practice',
@@ -80,46 +105,27 @@ function anthropos_consultation_fields() {
 				'Just starting out / something else',
 			),
 		),
-		array( 'key' => 'size', 'type' => 'radio',
+		array( 'key' => 'size', 'type' => 'radio', 'step' => 3,
 			'label' => 'How big is your business today?',
 			'opts'  => array( 'Just me', '2 to 5 people', '6 to 20 people', 'More than 20 people' ),
 		),
-		array( 'key' => 'pain', 'type' => 'radio', 'req' => true,
-			'label' => 'What is your single biggest problem right now?',
-			'opts'  => array(
-				'Not enough people find me (low traffic / visibility)',
-				'People visit but do not buy or enquire (weak conversion)',
-				'I miss leads or reply too slowly (lost enquiries)',
-				'I waste hours on repetitive admin and follow-up',
-				'Customers do not come back (weak retention)',
-				'I am starting out and do not know where to begin',
-			),
+		array( 'key' => 'urgency', 'type' => 'radio', 'req' => true, 'step' => 3,
+			'label' => 'How soon do you want this solved?',
+			'opts'  => array( 'As soon as possible, it is costing me now', 'In the next 1 to 3 months', 'Just exploring for now' ),
 		),
-		array( 'key' => 'goal', 'type' => 'radio', 'req' => true,
-			'label' => 'What would you most like us to build first?',
-			'opts'  => array(
-				'A website that turns visitors into customers',
-				'Getting found on Google and AI search (SEO / AEO)',
-				'Automatic lead capture and follow-up',
-				'Marketing and content automation',
-				'Social media automation',
-				'A complete A-to-Z system',
-				'Help launching my business from scratch',
-			),
-		),
-		array( 'key' => 'leads', 'type' => 'radio',
+		array( 'key' => 'leads', 'type' => 'radio', 'step' => 'more',
 			'label' => 'How many new enquiries do you get in a typical week?',
 			'opts'  => array( '0 to 5', '6 to 20', '21 to 50', 'More than 50', 'Not sure' ),
 		),
-		array( 'key' => 'reply', 'type' => 'radio',
+		array( 'key' => 'reply', 'type' => 'radio', 'step' => 'more',
 			'label' => 'How fast does a new enquiry usually get a first reply?',
 			'opts'  => array( 'Within minutes', 'Within a few hours', 'Same or next day', 'Sometimes days, or they slip through' ),
 		),
-		array( 'key' => 'website', 'type' => 'radio',
+		array( 'key' => 'website', 'type' => 'radio', 'step' => 'more',
 			'label' => 'Do you already have a website?',
 			'opts'  => array( 'Yes, and it works well', 'Yes, but it needs work', 'Yes, but it brings me no customers', 'No website yet' ),
 		),
-		array( 'key' => 'tools', 'type' => 'checkbox',
+		array( 'key' => 'tools', 'type' => 'checkbox', 'step' => 'more',
 			'label' => 'Which tools do you already use? (tick any that apply)',
 			'opts'  => array(
 				'Google / Gmail',
@@ -130,7 +136,7 @@ function anthropos_consultation_fields() {
 				'Mostly WhatsApp, phone or paper',
 			),
 		),
-		array( 'key' => 'budget', 'type' => 'radio',
+		array( 'key' => 'budget', 'type' => 'radio', 'step' => 'more',
 			'label' => 'What kind of investment are you ready to make to fix this?',
 			'opts'  => array(
 				'I want the smallest first step that works',
@@ -139,15 +145,34 @@ function anthropos_consultation_fields() {
 				'I need to understand the options first',
 			),
 		),
-		array( 'key' => 'urgency', 'type' => 'radio', 'req' => true,
-			'label' => 'How soon do you want this solved?',
-			'opts'  => array( 'As soon as possible, it is costing me now', 'In the next 1 to 3 months', 'Just exploring for now' ),
-		),
-		array( 'key' => 'market', 'type' => 'radio',
+		array( 'key' => 'market', 'type' => 'radio', 'step' => 'more',
 			'label' => 'Which market do you serve?',
-			'opts'  => array( 'Germany / EU', 'United Kingdom', 'United States', 'Global / multiple' ),
+			'opts'  => array( 'United States', 'Canada', 'United Kingdom', 'Germany / EU', 'Global / multiple' ),
 		),
 	);
+}
+
+/** One question as a fieldset of option cards. */
+function anthropos_consultation_fieldset( $f ) {
+	$name = 'cf_q_' . $f['key'];
+	$req  = ! empty( $f['req'] );
+	$keys = isset( $f['keys'] ) ? $f['keys'] : array();
+	?>
+	<fieldset class="cf-mc<?php echo $req ? ' is-req' : ''; ?>" data-q="<?php echo esc_attr( $f['key'] ); ?>">
+		<legend><?php echo esc_html( $f['label'] ); ?><?php echo $req ? ' <span class="cf-star">*</span>' : ''; ?></legend>
+		<div class="cf-opts">
+			<?php foreach ( $f['opts'] as $oi => $opt ) :
+				$id  = $name . '_' . $oi;
+				$key = isset( $keys[ $oi ] ) ? $keys[ $oi ] : '';
+				if ( 'checkbox' === $f['type'] ) { ?>
+					<label class="cf-opt" for="<?php echo esc_attr( $id ); ?>"><input id="<?php echo esc_attr( $id ); ?>" type="checkbox" name="<?php echo esc_attr( $name ); ?>[]" value="<?php echo esc_attr( $opt ); ?>"><span><?php echo esc_html( $opt ); ?></span></label>
+				<?php } else { ?>
+					<label class="cf-opt" for="<?php echo esc_attr( $id ); ?>"><input id="<?php echo esc_attr( $id ); ?>" type="radio" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $opt ); ?>"<?php echo $key ? ' data-key="' . esc_attr( $key ) . '"' : ''; ?><?php echo $req ? ' required' : ''; ?>><span><?php echo esc_html( $opt ); ?><?php if ( 'goal' === $f['key'] ) : ?> <em class="cw-sug" hidden>Suggested for you</em><?php endif; ?></span></label>
+				<?php } ?>
+			<?php endforeach; ?>
+		</div>
+	</fieldset>
+	<?php
 }
 
 /**
@@ -177,52 +202,61 @@ function anthropos_consultation_form() {
 		<?php else : ?>
 			<div class="cf-intro">
 				<h3>Book a free consultation</h3>
-				<p>A quick, tick-box questionnaire, about two minutes. <b>To hold a real consultation slot, please answer these first</b> so the call is genuinely worth your time. Then you pick a time in your own timezone.</p>
+				<p>Four quick steps, about a minute. Then you pick a time for your free 30-minute call, in your own timezone.</p>
 			</div>
 			<?php if ( $err ) : ?><div class="cf-note cf-err">Something was missing. Please check your name, email, the required questions and consent, then try again.</div><?php endif; ?>
-			<form class="consult-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
+			<form class="consult-form" data-cw method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
 				<input type="hidden" name="action" value="anthropos_consult">
 				<?php wp_nonce_field( 'anthropos_consult', 'anthropos_consult_nonce' ); ?>
 				<div class="cf-hp" aria-hidden="true"><label>Leave this empty<input type="text" name="cf_website" tabindex="-1" autocomplete="off"></label></div>
 
-				<div class="cf-grid">
-					<div class="cf-field"><label for="cf_name">Your name <span>*</span></label><input id="cf_name" type="text" name="cf_name" required></div>
-					<div class="cf-field"><label for="cf_email">Email <span>*</span></label><input id="cf_email" type="email" name="cf_email" required></div>
-					<div class="cf-field"><label for="cf_phone">Phone / WhatsApp</label><input id="cf_phone" type="text" name="cf_phone"></div>
-					<div class="cf-field"><label for="cf_biz">Business name</label><input id="cf_biz" type="text" name="cf_biz"></div>
+				<div class="cw-top" data-cw-top hidden>
+					<span class="cw-count" data-cw-count aria-live="polite">Step 1 of 4</span>
+					<span class="cw-bar" aria-hidden="true"><i data-cw-fill></i></span>
 				</div>
 
-				<?php $n = 0; foreach ( $fields as $f ) : $n++; $name = 'cf_q_' . $f['key']; $req = ! empty( $f['req'] ); ?>
-				<fieldset class="cf-mc<?php echo $req ? ' is-req' : ''; ?>">
-					<legend><span class="cf-num"><?php echo (int) $n; ?></span> <?php echo esc_html( $f['label'] ); ?><?php echo $req ? ' <span class="cf-star">*</span>' : ''; ?></legend>
-					<div class="cf-opts">
-						<?php foreach ( $f['opts'] as $oi => $opt ) :
-							$id = $name . '_' . $oi;
-							if ( 'checkbox' === $f['type'] ) { ?>
-								<label class="cf-opt" for="<?php echo esc_attr( $id ); ?>"><input id="<?php echo esc_attr( $id ); ?>" type="checkbox" name="<?php echo esc_attr( $name ); ?>[]" value="<?php echo esc_attr( $opt ); ?>"><span><?php echo esc_html( $opt ); ?></span></label>
-							<?php } else { ?>
-								<label class="cf-opt" for="<?php echo esc_attr( $id ); ?>"><input id="<?php echo esc_attr( $id ); ?>" type="radio" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $opt ); ?>"<?php echo $req ? ' required' : ''; ?>><span><?php echo esc_html( $opt ); ?></span></label>
-							<?php } ?>
-						<?php endforeach; ?>
+				<?php foreach ( array( 1, 2, 3 ) as $step ) : ?>
+				<div class="cw-step" data-step="<?php echo (int) $step; ?>">
+					<?php foreach ( $fields as $f ) { if ( $step === $f['step'] ) { anthropos_consultation_fieldset( $f ); } } ?>
+					<div class="cw-nav">
+						<?php if ( $step > 1 ) : ?><button type="button" class="btn btn-glass" data-cw-back>Back</button><?php endif; ?>
+						<button type="button" class="btn btn-cta" data-cw-next>Next</button>
 					</div>
-				</fieldset>
+				</div>
 				<?php endforeach; ?>
 
-				<div class="cf-field cf-note-field">
-					<label for="cf_notes">Anything else you would like us to know? <span class="cf-opt-tag">optional</span></label>
-					<textarea id="cf_notes" name="cf_notes" rows="3" placeholder="A link, a goal, a deadline, a frustration, whatever helps us prepare."></textarea>
+				<div class="cw-step" data-step="4">
+					<p class="cw-lede">Last step: where can we reach you?</p>
+					<div class="cf-grid">
+						<div class="cf-field"><label for="cf_name">Your name <span>*</span></label><input id="cf_name" type="text" name="cf_name" autocomplete="name" required></div>
+						<div class="cf-field"><label for="cf_email">Email <span>*</span></label><input id="cf_email" type="email" name="cf_email" autocomplete="email" required></div>
+						<div class="cf-field"><label for="cf_phone">Phone / WhatsApp</label><input id="cf_phone" type="text" name="cf_phone" autocomplete="tel"></div>
+						<div class="cf-field"><label for="cf_biz">Business name or website</label><input id="cf_biz" type="text" name="cf_biz" autocomplete="organization"></div>
+					</div>
+
+					<details class="cw-more">
+						<summary>A few more answers, if you like (helps us prepare)</summary>
+						<?php foreach ( $fields as $f ) { if ( 'more' === $f['step'] ) { anthropos_consultation_fieldset( $f ); } } ?>
+						<div class="cf-field cf-file">
+							<label for="cf_file">Attach a file if it helps (JPEG or PDF, max 2 MB) <span class="cf-opt-tag">optional</span></label>
+							<input id="cf_file" type="file" name="cf_file" accept=".jpg,.jpeg,.pdf,image/jpeg,application/pdf">
+							<small>For example a screenshot of your site or a short brief.</small>
+						</div>
+					</details>
+
+					<div class="cf-field cf-note-field">
+						<label for="cf_notes">Anything else we should know? <span class="cf-opt-tag">optional</span></label>
+						<textarea id="cf_notes" name="cf_notes" rows="3" placeholder="A link, a goal, a deadline, whatever helps us prepare."></textarea>
+					</div>
+
+					<label class="cf-consent"><input type="checkbox" name="cf_consent" value="1" required> <span>I agree to be contacted about my enquiry, and I have read the <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" target="_blank" rel="noopener">privacy policy</a>. <span class="cf-star">*</span></span></label>
+
+					<div class="cw-nav">
+						<button type="button" class="btn btn-glass" data-cw-back>Back</button>
+						<button class="btn btn-cta cf-submit" type="submit">Send and pick a time</button>
+					</div>
+					<p class="cf-book-hint">Next you choose a time slot, shown in your own timezone.</p>
 				</div>
-
-				<div class="cf-field cf-file">
-					<label for="cf_file">Attach a file if it helps (JPEG or PDF, max 2 MB) <span class="cf-opt-tag">optional</span></label>
-					<input id="cf_file" type="file" name="cf_file" accept=".jpg,.jpeg,.pdf,image/jpeg,application/pdf">
-					<small>e.g. a screenshot of your site or a short brief.</small>
-				</div>
-
-				<label class="cf-consent"><input type="checkbox" name="cf_consent" value="1" required> <span>I agree to be contacted about my enquiry, and I have read the <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" target="_blank" rel="noopener">privacy policy</a>. <span class="cf-star">*</span></span></label>
-
-				<button class="btn btn-cta cf-submit" type="submit">Send answers and pick a time</button>
-				<p class="cf-book-hint">Next you will choose a time slot, shown in your own timezone.</p>
 			</form>
 		<?php endif; ?>
 	</div>
@@ -248,22 +282,92 @@ function anthropos_consultation_modal() {
 	(function(){
 		var modal=document.getElementById('consultModal');
 		if(!modal) return;
-		function open(){ modal.hidden=false; document.body.style.overflow='hidden';
-			try{ window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:'consultation_opened'}); }catch(e){}
-			var first=modal.querySelector('input,select,textarea,button'); if(first){ try{first.focus();}catch(e){} } }
+		var T=function(n,p){ if(window.aaTrack){ window.aaTrack(n,p); } };
+		var form=modal.querySelector('[data-cw]'), steps=form?form.querySelectorAll('.cw-step'):[], cur=1, N=steps.length;
+		// Which pack a page is about, so the pop-up opens with it already chosen.
+		var PAGE_PACK={'website-in-8-hours':'quick','seo-automation':'found','website-automation':'answer','ad-tracking-automation':'ads','live-google-tracking':'ads','email-automation':'answer','whatsapp-automation':'answer','ecommerce-automation':'shop','ecommerce-auto-setup':'shop','database-automation':'shop','online-shops':'shop'};
+		// The pack that fits each problem, marked "Suggested for you" on step 2.
+		var SUGGEST={found:'found',ads:'ads',answer:'answer',office:'ai',start:'quick',other:'unsure'};
+		function pagePack(){
+			try{ var q=new URLSearchParams(location.search).get('pack'); if(q) return q; }catch(e){}
+			var parts=location.pathname.replace(/\/+$/,'').split('/'); return PAGE_PACK[parts[parts.length-1]]||'';
+		}
+		function pick(q,key){
+			if(!form||!key) return;
+			var r=form.querySelector('[data-q="'+q+'"] input[data-key="'+key+'"]'); if(r){ r.checked=true; }
+		}
+		function suggest(key){
+			if(!form) return;
+			var tags=form.querySelectorAll('[data-q="goal"] .cw-sug');
+			for(var i=0;i<tags.length;i++){ tags[i].hidden=true; }
+			var r=form.querySelector('[data-q="goal"] input[data-key="'+(SUGGEST[key]||'')+'"]');
+			if(r){ var t=r.parentNode.querySelector('.cw-sug'); if(t){ t.hidden=false; } }
+		}
+		function show(n){
+			if(!form) return;
+			cur=Math.max(1,Math.min(N,n));
+			for(var i=0;i<steps.length;i++){ steps[i].classList.toggle('is-on', i===cur-1); }
+			var c=form.querySelector('[data-cw-count]'); if(c){ c.textContent='Step '+cur+' of '+N; }
+			var f=form.querySelector('[data-cw-fill]'); if(f){ f.style.width=(cur/N*100)+'%'; }
+			var d=modal.querySelector('.cm-dialog'); if(d){ d.scrollTop=0; }
+			var first=steps[cur-1].querySelector('input:checked')||steps[cur-1].querySelector('input:not([type=hidden]),textarea');
+			if(first){ try{ first.focus({preventScroll:true}); }catch(e){} }
+			T('consultation_step',{step:cur});
+		}
+		function stepOk(){
+			var req=steps[cur-1].querySelectorAll('input[required]');
+			for(var i=0;i<req.length;i++){ if(!req[i].checkValidity()){ req[i].reportValidity(); return false; } }
+			return true;
+		}
+		if(form && N){
+			form.classList.add('cw-on');
+			var top=form.querySelector('[data-cw-top]'); if(top){ top.hidden=false; }
+			form.addEventListener('click',function(e){
+				if(e.target.closest('[data-cw-next]')){ e.preventDefault(); if(stepOk()){ show(cur+1); } }
+				if(e.target.closest('[data-cw-back]')){ e.preventDefault(); show(cur-1); }
+			});
+			// Steps 1 and 2 are one question each: a choice moves on by itself.
+			form.addEventListener('change',function(e){
+				var r=e.target; if(!r||r.type!=='radio') return;
+				var q=r.closest('[data-q]'); q=q?q.getAttribute('data-q'):'';
+				if(q==='pain'){ suggest(r.getAttribute('data-key')); }
+				if((q==='pain'&&cur===1)||(q==='goal'&&cur===2)){ setTimeout(function(){ show(cur+1); },260); }
+			});
+			// Enter in a field moves on instead of sending the form early.
+			form.addEventListener('keydown',function(e){
+				if(e.key==='Enter' && cur<N && e.target.tagName==='INPUT'){ e.preventDefault(); if(stepOk()){ show(cur+1); } }
+			});
+			form.addEventListener('submit',function(){
+				var p=form.querySelector('[data-q="goal"] input:checked'), k=form.querySelector('[data-q="pain"] input:checked');
+				try{ sessionStorage.setItem('aa_lead',JSON.stringify({pack:p?p.getAttribute('data-key'):'',problem:k?k.getAttribute('data-key'):''})); }catch(e){}
+			});
+		}
+		function open(opts){
+			opts=opts||{};
+			var was=modal.hidden;
+			modal.hidden=false; document.body.style.overflow='hidden';
+			if(was){ T('consultation_opened',{source:opts.source||'page'}); }
+			if(form && was){ pick('goal', opts.pack||pagePack()); show(1); }
+		}
 		function close(){ modal.hidden=true; document.body.style.overflow=''; }
-		// Open from any "Book a consultation" trigger: [data-open-consult] or any link to #cta.
+		window.aaOpenConsult=open;
+		// Every "Book a free consultation" opens the pop-up straight away: [data-open-consult],
+		// links to #consult or #cta. data-pack="..." on the link chooses the pack.
 		document.addEventListener('click', function(e){
-			var t=e.target.closest('[data-open-consult], a[href="#cta"], a[href$="#cta"]');
-			if(t){ e.preventDefault(); open(); }
+			var t=e.target.closest('[data-open-consult], a[href="#cta"], a[href$="#cta"], a[href="#consult"], a[href$="/#consult"]');
+			if(t){
+				e.preventDefault();
+				var src=t.getAttribute('data-src')||(t.closest('.aa-hd, header')?'header':(t.closest('#consult')?'closing':(t.closest('.aa-ft, footer')?'footer':'page')));
+				open({source:src, pack:t.getAttribute('data-pack')||''});
+			}
 			if(e.target.closest('[data-close-consult]')){ e.preventDefault(); close(); }
 		});
 		document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !modal.hidden){ close(); } });
-		// After a submission we land on ?consult=sent (or error) - open straight away. A booking link
+		// After a submission we land on ?consult=sent (or error): open straight away. A booking link
 		// sent to someone (?consult=open or #book) opens it too.
 		try{
 			var p=new URLSearchParams(window.location.search).get('consult');
-			if(p==='sent'||p==='error'||p==='open'||window.location.hash==='#book'){ open(); }
+			if(p==='sent'||p==='error'||p==='open'||window.location.hash==='#book'){ open({source:'link'}); }
 		}catch(e){}
 		// Show the visitor their own timezone on the booking step.
 		var tzEl=modal.querySelector('.cf-yourtz');
@@ -278,6 +382,32 @@ function anthropos_consultation_modal() {
 	<?php
 }
 add_action( 'wp_footer', 'anthropos_consultation_modal', 6 );
+
+/**
+ * The floating "Book a free consultation" button. It appears once the visitor has scrolled
+ * past the first screen, and steps aside while the closing form at the bottom of the page is
+ * in view (that form already asks the same) or while the cookie banner is showing.
+ */
+function anthropos_consult_float() {
+	if ( is_admin() ) { return; }
+	?>
+	<a class="cw-float" href="#consult" data-src="floating button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Book a free consultation</a>
+	<script>
+	(function(){
+		var b=document.querySelector('.cw-float'); if(!b) return;
+		var closing=false, modal=document.getElementById('consultModal');
+		function upd(){ b.classList.toggle('is-on', window.scrollY>window.innerHeight*0.6 && !closing && (!modal||modal.hidden)); }
+		var sec=document.getElementById('consult');
+		if(sec && 'IntersectionObserver' in window){
+			new IntersectionObserver(function(en){ closing=en[0].isIntersecting; upd(); }).observe(sec);
+		}
+		if(modal && 'MutationObserver' in window){ new MutationObserver(upd).observe(modal,{attributes:true,attributeFilter:['hidden']}); }
+		window.addEventListener('scroll', upd, {passive:true}); upd();
+	})();
+	</script>
+	<?php
+}
+add_action( 'wp_footer', 'anthropos_consult_float', 8 );
 
 /** Handle the consultation submission securely, then email it to the business. */
 function anthropos_handle_consultation() {

@@ -64,6 +64,12 @@ window.aaLoadTags = function(){
   }
 };
 try{ if(localStorage.getItem('aa_consent')==='granted'){ window.aaLoadTags(); } }catch(e){}
+// One way to send an event, sent straight to GA4 and only after consent. Nothing is
+// queued before consent, so a visitor who declines sends Google nothing at all.
+window.aaTrack = function(name, params){
+  if (!window.aaTagsOn) { return; }
+  try{ gtag('event', name, params || {}); }catch(e){}
+};
 </script>
 	<?php
 }
@@ -84,16 +90,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 // JavaScript, who cannot be asked for consent.
 
 /**
- * Push dataLayer events for conversion tracking: 'consultation_opened' when the
- * questionnaire modal opens (bound in the modal JS), and 'consultation_submitted'
- * on the ?consult=sent success state. GA4 collects these once consent is granted;
- * mark them as key events/conversions in GA4.
+ * Conversion events, sent to GA4 by aaTrack() (consent first, see the head script).
+ * Mark generate_lead as a key event in GA4. Do not add GA4 tags for these events
+ * inside Tag Manager: GA4 already receives them here and would count them twice.
+ *
+ *   generate_lead       a consultation was sent (form: consultation, with pack and problem),
+ *                       or the contact form was sent (form: contact)
+ *   sign_up             the newsletter form was sent (method: newsletter)
+ *   consultation_opened the consultation pop-up opened (source: where it was opened from)
+ *   consultation_step   a step of the pop-up was reached (step: 1 to 4)
+ *   whatsapp_click, phone_click, email_click   a contact link was clicked (location: header, footer, page)
  */
 function anthropos_gtm_events() {
 	if ( ! anthropos_tracking_on() ) { return; }
-	if ( isset( $_GET['consult'] ) && 'sent' === $_GET['consult'] ) {
-		echo '<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"consultation_submitted"});</script>' . "\n";
-	}
+	?>
+<script>
+(function(){
+  var T = function(n,p){ if(window.aaTrack){ window.aaTrack(n,p); } };
+  var q; try{ q = new URLSearchParams(location.search); }catch(e){ q = null; }
+  if (q && q.get('consult') === 'sent') {
+    var lead = {}; try{ lead = JSON.parse(sessionStorage.getItem('aa_lead') || '{}'); sessionStorage.removeItem('aa_lead'); }catch(e){}
+    T('generate_lead', { form: 'consultation', pack: lead.pack || 'none', problem: lead.problem || 'none' });
+  }
+  if (q && q.get('sent') === '1' && /\/contact\/?$/.test(location.pathname)) { T('generate_lead', { form: 'contact' }); }
+  if (q && q.get('nl') === 'ok') { T('sign_up', { method: 'newsletter' }); }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) { return; }
+    var h = a.getAttribute('href') || '', name = '';
+    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(h)) { name = 'whatsapp_click'; }
+    else if (/^tel:/i.test(h)) { name = 'phone_click'; }
+    else if (/^mailto:/i.test(h)) { name = 'email_click'; }
+    if (!name) { return; }
+    var where = a.closest('.aa-hd, header') ? 'header' : (a.closest('.aa-ft, footer') ? 'footer' : 'page');
+    T(name, { location: where });
+  });
+})();
+</script>
+	<?php
 }
 add_action( 'wp_footer', 'anthropos_gtm_events', 20 );
 

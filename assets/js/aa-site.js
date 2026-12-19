@@ -1,7 +1,7 @@
 /* Site glue, loaded on every page:
    1. the menu in the header (two drop-down menus, and the phone menu),
    2. the consultation pop-up (the short form at the bottom of a page hands over its two answers;
-      a "Book a free consultation" link opens the pop-up where a page has no such form),
+      every "Book a free consultation" link opens the pop-up itself, see inc/consultation.php),
    3. the contact form (result message, topic chosen from the link that led here). */
 (function () {
   var hd = document.querySelector("[data-aa-hd]");
@@ -66,21 +66,17 @@
   }
 
   /* ----- 2. consultation pop-up ----- */
-  function openConsult() {
+  function openConsult(src) {
+    if (window.aaOpenConsult) { window.aaOpenConsult({ source: src }); return; }
     var b = document.createElement("button");
     b.type = "button";
     b.hidden = true;
     b.setAttribute("data-open-consult", "");
+    b.setAttribute("data-src", src);
     document.body.appendChild(b);
     b.click();
     document.body.removeChild(b);
   }
-  document.addEventListener("click", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href="#consult"]') : null;
-    if (!a || document.getElementById("consult") || !document.getElementById("consultModal")) return;
-    e.preventDefault();
-    openConsult();
-  });
   document.addEventListener("submit", function (e) {
     var f = e.target;
     if (!f || !f.closest) return;
@@ -97,7 +93,7 @@
     var mBiz = modal.querySelector('[name="cf_biz"]'), mMail = modal.querySelector('[name="cf_email"]');
     if (mBiz && biz && biz.value) mBiz.value = biz.value;
     if (mMail && mail && mail.value) mMail.value = mail.value;
-    openConsult();
+    openConsult("closing form");
   });
 
   /* ----- 3. contact form ----- */

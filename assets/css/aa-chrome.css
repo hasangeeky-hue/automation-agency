@@ -163,3 +163,45 @@ html{scroll-padding-top:92px}
 @media (max-width:1000px){.aa-legal{display:block}.aa-toc{position:static;max-height:none;margin:0 0 40px;padding:0}}
 @media (max-width:640px){.aa-legal{padding:44px 18px 72px}}
 @media (prefers-reduced-motion:reduce){.aa-top .ic,.aa-all .ic,.aa-hd .aa-cta,.aa-panel li a{transition:none}}
+
+/* ---------- consultation pop-up in four steps (inc/consultation.php) ---------- */
+.consult-modal .cf-opt-tag{text-transform:none;letter-spacing:0;font-size:12px;font-family:inherit}
+.consult-modal .cw-top{display:flex;align-items:center;gap:14px;margin:2px 0 18px}
+.consult-modal .cw-top[hidden]{display:none}
+.consult-modal .cw-count{font-size:14px;font-weight:600;color:#C9CFE3;white-space:nowrap}
+.consult-modal .cw-bar{flex:1;height:6px;border-radius:6px;background:#1B2C5C;overflow:hidden}
+.consult-modal .cw-bar i{display:block;height:100%;width:25%;background:#C9A24B;border-radius:6px;transition:width .3s ease}
+.consult-modal .cw-on .cw-step{display:none}
+.consult-modal .cw-on .cw-step.is-on{display:block;animation:cwIn .22s ease both}
+.consult-modal .cw-step + .cw-step{margin-top:16px}
+.consult-modal .cw-on .cw-step + .cw-step{margin-top:0}
+.consult-modal .cw-step .cf-mc + .cf-mc{margin-top:12px}
+.consult-modal .cw-step[data-step="1"] .cf-mc,.consult-modal .cw-step[data-step="2"] .cf-mc{border:0;padding:0;background:none}
+.consult-modal .cw-step[data-step="1"] legend,.consult-modal .cw-step[data-step="2"] legend{font-size:22px;font-weight:650;margin-bottom:16px}
+.consult-modal .cw-step[data-step="1"] .cf-opt,.consult-modal .cw-step[data-step="2"] .cf-opt{font-size:16px;padding:16px 16px;min-height:60px;align-items:center}
+.consult-modal .cw-sug{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:20px;background:rgba(201,162,75,.18);color:#DDBB66;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap}
+.consult-modal .cw-sug[hidden]{display:none}
+.consult-modal .cw-nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.consult-modal .cw-nav .btn{min-height:48px;padding:0 24px;font-size:15px}
+.consult-modal .cw-nav [data-cw-next],.consult-modal .cw-nav .cf-submit{margin-left:auto}
+.consult-modal .cw-lede{font-size:20px;font-weight:650;margin:0 0 14px;color:#F7F4EC}
+.consult-modal .cw-more{margin:16px 0 4px;border:1px solid #2A3B6E;border-radius:12px;padding:0 14px}
+.consult-modal .cw-more > summary{cursor:pointer;padding:14px 0;font-weight:600;color:#C9CFE3;min-height:44px}
+.consult-modal .cw-more[open] > summary{color:#F7F4EC}
+.consult-modal .cw-more .cf-mc{margin-bottom:12px}
+@keyframes cwIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  .consult-modal .cf-opts{grid-template-columns:1fr}
+  .consult-modal .cw-step[data-step="1"] legend,.consult-modal .cw-step[data-step="2"] legend{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){.consult-modal .cw-on .cw-step.is-on{animation:none}.consult-modal .cw-bar i{transition:none}}
+
+/* the floating "Book a free consultation" button (all pages, after the visitor scrolls) */
+.cw-float{position:fixed;right:20px;bottom:20px;z-index:250;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:30px;background:#C9A24B;color:#231800;font:700 16px/1 'Mona Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(14,27,61,.35);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,background .15s}
+.cw-float:hover{background:#DDBB66}
+.cw-float:focus-visible{outline:3px solid #F7F4EC;outline-offset:3px}
+.cw-float.is-on{opacity:1;transform:none;pointer-events:auto}
+.cw-float svg{flex:none}
+.cc-banner:not([hidden]) ~ .cw-float{display:none}
+@media (max-width:640px){.cw-float{left:16px;right:16px;bottom:14px;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.cw-float{transition:none}}
