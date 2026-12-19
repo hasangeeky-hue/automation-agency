@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ANTHROPOS_VERSION', '6.4.11' );
+define( 'ANTHROPOS_VERSION', '6.5.0' );
 
 /**
  * Never serve a STALE full-page cache for the homepage.
@@ -743,10 +743,10 @@ function anthropos_bootstrap_pages() {
 			. '<h2>What are cookies?</h2><p>Cookies are small text files a website stores in your browser. Some are needed for the site to work; others help us understand how it is used. We also use your browser&rsquo;s local storage to remember your cookie choice.</p>'
 			. '<h2>Cookies we use</h2>'
 			. '<p><b>Strictly necessary.</b> We store your cookie choice in your browser under the name <code>aa_consent</code> so we can respect it and not ask again on every visit. This is not used for tracking.</p>'
-			. '<p><b>Analytics (only with your consent).</b> When you click &ldquo;Accept analytics&rdquo;, Google Analytics 4 is loaded and sets cookies such as <code>_ga</code> and <code>_ga_&lt;id&gt;</code> to measure how visitors use the site so we can improve it. Google Tag Manager is loaded at the same moment and sets no cookies of its own. Until you consent, neither is loaded, so no analytics cookies are set. If you later click &ldquo;Decline&rdquo;, these cookies are removed. We do not use advertising or marketing cookies.</p>'
-			. '<h2>How we ask for consent</h2><p>On your first visit a banner asks whether you accept analytics cookies. Nothing beyond the strictly necessary is set unless you click Accept, and declining does not affect how the site works.</p>'
+			. '<p><b>Analytics and ad measurement (only with your consent).</b> When you click &ldquo;Accept&rdquo;, Google Analytics 4 is loaded and sets cookies such as <code>_ga</code> and <code>_ga_&lt;id&gt;</code> to measure how visitors use the site, and Google Ads measurement sets <code>_gcl_au</code> (and <code>_gcl_aw</code> if you came from one of our ads) to tell us whether an ad click led to an enquiry. Google Tag Manager is loaded at the same moment and sets no cookies of its own. Until you consent, none of them is loaded. If you later click &ldquo;Decline&rdquo;, these cookies are removed. We do not use cookies to show you personalised ads.</p>'
+			. '<h2>How we ask for consent</h2><p>On your first visit a banner asks whether you accept analytics and ad measurement cookies. Nothing beyond the strictly necessary is set unless you click Accept, and declining does not affect how the site works.</p>'
 			. '<h2>How to change your choice</h2><p>You can reopen the banner any time with the &ldquo;Cookie Settings&rdquo; link in the footer and choose again, or clear cookies and site data in your browser settings.</p>'
-			. '<h2>Third-party information</h2><p>Google Analytics and Google Tag Manager are provided by Google. See how Google uses data at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>',
+			. '<h2>Third-party information</h2><p>Google Analytics, Google Ads and Google Tag Manager are provided by Google. See how Google uses data at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>',
 		),
 	);
 	foreach ( $legal as $lslug => $ldata ) {
