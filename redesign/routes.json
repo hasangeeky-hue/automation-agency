@@ -173,6 +173,24 @@
    "tpl": "plain",
    "title": "Privacy policy | Anthropos Automation",
    "desc": "What Anthropos Automation collects, why, who receives it, how long it is kept, and how you can see, correct or delete your data under the GDPR."
+  },
+  "packs": {
+   "file": "packs",
+   "tpl": "plain",
+   "title": "Packs: done-for-you automation for small businesses | Anthropos Automation",
+   "desc": "Pick the pack that fits your problem: a website pack if you need a website, or a problem pack to get found, see what your ads bring, answer every customer or run your shop."
+  },
+  "packs/get-found": {
+   "file": "pack-get-found",
+   "tpl": "plain",
+   "title": "Get Found: SEO and AI search visibility for small businesses | Anthropos Automation",
+   "desc": "Be found on Google and named in AI answers. Weekly SEO work, pages that ChatGPT and Google's AI can quote, and a fast website, in one pack you approve."
+  },
+  "packs/ad-tracking": {
+   "file": "pack-ad-tracking",
+   "tpl": "plain",
+   "title": "See What Your Ads Bring: ad tracking and plain reports | Anthropos Automation",
+   "desc": "Every booking or order traced to the ad that started it, Google tracking set up properly with consent, and a monthly report on what each customer cost."
   }
  },
  "redirects": {
