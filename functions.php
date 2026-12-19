@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ANTHROPOS_VERSION', '6.4.10' );
+define( 'ANTHROPOS_VERSION', '6.4.11' );
 
 /**
  * Never serve a STALE full-page cache for the homepage.
@@ -274,6 +274,20 @@ function anthropos_org_schema() {
 	) ) . '</script>' . "\n";
 }
 add_action( 'wp_head', 'anthropos_org_schema', 3 );
+
+/**
+ * Google Search Console ownership file. Served by the theme so it survives every
+ * deploy. Removing it can make Search Console drop the site's verification.
+ */
+function anthropos_gsc_verify_file() {
+	$req = isset( $_SERVER['REQUEST_URI'] ) ? strtok( $_SERVER['REQUEST_URI'], '?' ) : '';
+	if ( '/google66c282b880c914ae.html' !== $req ) { return; }
+	nocache_headers();
+	header( 'Content-Type: text/html; charset=utf-8' );
+	echo 'google-site-verification: google66c282b880c914ae.html';
+	exit;
+}
+add_action( 'init', 'anthropos_gsc_verify_file', 0 );
 
 /**
  * Serve /llms.txt, the emerging standard (llmstxt.org) that gives AI answer

@@ -4,7 +4,7 @@
  * Tag Manager, all consent-gated for GDPR.
  *
  * GA4 (G-4EVZC2JPF4) is loaded directly here via gtag so it works with no
- * action needed inside the GTM dashboard. GTM (GTM-MBDCQCMW) is also present
+ * action needed inside the GTM dashboard. GTM (GTM-KC7T4325) is also present
  * for future tag management. IMPORTANT: because GA4 is loaded here directly,
  * do NOT also add a GA4 tag inside GTM, that would double-count.
  *
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** GTM container ID (filterable; '' to disable GTM). */
 function anthropos_gtm_id() {
-	return apply_filters( 'anthropos_gtm_id', 'GTM-MBDCQCMW' );
+	return apply_filters( 'anthropos_gtm_id', 'GTM-KC7T4325' );
 }
 
 /** GA4 measurement ID (filterable; '' to disable GA4). */
