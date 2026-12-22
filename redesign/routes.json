@@ -16,7 +16,7 @@
    "file": "service-web8",
    "tpl": "servicepage",
    "title": "Small business website in under 8 hours | Anthropos Automation",
-   "desc": "A small business website built from your design in under 8 hours: 3, 9 or 18 pages, secure, on hosting you own, with full tracking from day one. From $500."
+   "desc": "A small business website built from your design in under 8 hours: 3, 9 or 18 pages, secure, on hosting you own, with full tracking from day one."
   },
   "services/seo-automation": {
    "file": "service-seo",
@@ -195,20 +195,20 @@
   "service-book": {
    "file": "service-book",
    "tpl": "plain",
-   "title": "Prices and service book | Anthropos Automation",
-   "desc": "Every Anthropos Automation price in one free service book: Website in 8 hours from $500, mini services from $350, add-ons, n8n on your own server and more."
+   "title": "Price list for your line of work | Anthropos Automation",
+   "desc": "Get the Anthropos Automation price list made for your line of work: every price, what each service includes and does not, and how a project runs. Sent by email."
   },
   "industries/urgent-repair": {
    "file": "family-urgent-repair",
    "tpl": "plain",
    "title": "Urgent repair and emergency services: answer every panic call | Anthropos Automation",
-   "desc": "For plumbers, electricians, locksmiths and repair shops: missed callers get a message within minutes, WhatsApp answers at once, and a website built in 8 hours from $500."
+   "desc": "For plumbers, electricians, locksmiths and repair shops: missed callers get a message within minutes, WhatsApp answers at once, and a website built in 8 hours."
   },
   "industries/home-services": {
    "file": "family-home-services",
    "tpl": "plain",
    "title": "Home services and trades: answer every quote request first | Anthropos Automation",
-   "desc": "For roofers, cleaners, movers, painters and gardeners: every quote request answered and followed up while you are on site, and a website built in 8 hours from $500."
+   "desc": "For roofers, cleaners, movers, painters and gardeners: every quote request answered and followed up while you are on site, and a website built in 8 hours."
   },
   "industries/health-care": {
    "file": "family-health-care",

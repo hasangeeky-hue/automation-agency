@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ANTHROPOS_VERSION', '6.6.1' );
+define( 'ANTHROPOS_VERSION', '6.7.0' );
 
 /**
  * Never serve a STALE full-page cache for the homepage.
@@ -321,7 +321,7 @@ function anthropos_llms_txt() {
 	$out .= "- I cannot answer everyone in time: website automation, email automation, WhatsApp automation, call automation.\n";
 	$out .= "- The back office eats my evenings: e-commerce automation, e-commerce auto-setup, database automation, AI assistant setup (ChatGPT or Claude set up for the business).\n\n";
 	$out .= "Everything is built inside the client's own accounts; the dashboard, the data and the accounts belong to the client. Agents only do what the owner allows, anything sensitive waits for the owner's yes, and agents never give medical, legal, tax or financial advice. In medical practices the agents do not book appointments or touch patient records. The first step is a free consultation.\n\n";
-	$out .= "Prices are open. Starting prices: Website in 8 hours from $500 (3, 9 or 18 pages, Standard or Pro); mini services from $350; add ons from $250; n8n on your own server $2,000; business development pack from $2,000; custom workflows priced after a free consultation. Prices are one time, in US dollars, payable in euros; 50% at the start and 50% at handover. Running costs are paid by the client directly to the providers. The full price list is in the free service book: " . home_url( '/service-book/' ) . "\n\n";
+	$out .= "Prices are one time, in US dollars, payable in euros; 50% at the start and 50% at handover. Running costs are paid by the client directly to the providers. Every price is in a free price list made for each line of work, sent by email after a short form: " . home_url( '/service-book/' ) . "\n\n";
 
 	$rd       = anthropos_rd_data();
 	$services = '';
@@ -357,7 +357,7 @@ function anthropos_llms_txt() {
 
 	$out .= "\n## Key pages\n";
 	$out .= '- [Book a free consultation](' . home_url( '/contact/' ) . ")\n";
-	$out .= '- [Prices and service book](' . home_url( '/service-book/' ) . "): every price, what it includes and what it does not\n";
+	$out .= '- [Price list](' . home_url( '/service-book/' ) . "): get the price list for your line of work by email: every price, what it includes and what it does not\n";
 	$faq   = get_page_by_path( 'faq' );
 	$about = get_page_by_path( 'about' );
 	if ( $faq ) { $out .= '- [FAQ](' . get_permalink( $faq ) . ")\n"; }
@@ -389,7 +389,7 @@ function anthropos_faq_data() {
 			array( 'How fast can you build it?', 'A website is live in under 8 hours. A single automation can be running in one to two weeks. Most complete systems go live in about four weeks.' ),
 			array( 'Is my data safe?', 'Everything is built on EU-hosted, consent-based tools, inside your own accounts. We only move the data a job actually needs, and sensitive information such as patient records stays in the systems you already use.' ),
 			array( 'What happens after it is live?', 'You keep everything: the accounts, the data and the system are yours. We show you how it works, and we are there if you need us.' ),
-			array( 'What does it cost?', 'Our prices are open. A website in 8 hours starts at $500, and mini services, such as an AI tracking fix, start at $350. Every price, with what it includes, is in our free service book. Your own running costs, such as hosting and AI usage, are paid by you directly to the provider.' ),
+			array( 'What does it cost?', 'Every price, with what it includes, is in our free price list. Your own running costs, such as hosting and AI usage, are paid by you directly to the provider.' ),
 		),
 		'gettingStarted' => array(
 			array( 'How do we start?', 'With a free 30-minute consultation. You tell us how your day runs and where it hurts. We tell you honestly what can be automated and what should stay with people.' ),
@@ -413,7 +413,7 @@ function anthropos_faq_data() {
 			array( 'Will my customers know they are talking to an agent?', 'We do not pretend a bot is a person when it matters, and anyone who asks for a person gets one.' ),
 		),
 		'trustPricing' => array(
-			array( 'Is there a price list?', 'Yes. Every price, with what it includes and what it does not, is in our free service book at anthropos-automation.com/service-book/. A website in 8 hours starts at $500, and mini services start at $350.' ),
+			array( 'Is there a price list?', 'Yes. Every price, with what it includes and what it does not, is in our free price list for your line of work. Get it by email at anthropos-automation.com/service-book/.' ),
 			array( 'Am I locked in?', 'No. You own the dashboard, the data and the accounts. If you ever move to another provider, everything goes with you.' ),
 			array( 'Can you promise results, such as page one on Google?', 'No, and nobody can. We promise that the work is done and that you can see it on your dashboard.' ),
 			array( 'How do I know what the agents did?', 'Every action an agent takes is listed on your dashboard, with the time and the reason. Anything sensitive waits for your yes.' ),

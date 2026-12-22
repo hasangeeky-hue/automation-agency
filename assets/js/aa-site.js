@@ -119,7 +119,7 @@
     var bq;
     try { bq = new URLSearchParams(location.search); } catch (err) { bq = null; }
     var res = bq ? bq.get("book") : null;
-    // ?for=<slug> from a family page picks that book; only a value the list offers is taken.
+    // ?for=<slug> from a family page or a trade link picks that line of work; only a value the list offers is taken.
     var fam = bq ? bq.get("for") : null, fsel = book.querySelector('[name="sb_for"]');
     if (fam && fsel) {
       for (var k = 0; k < fsel.options.length; k++) if (fsel.options[k].value === fam) fsel.selectedIndex = k;

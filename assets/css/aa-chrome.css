@@ -26,6 +26,20 @@ html{scroll-padding-top:92px}
 .aa-hd .aa-cta{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:0 20px;border-radius:10px;background:#C9A24B;color:#231800;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background .15s}
 .aa-hd .aa-cta:hover{background:#DDBB66;color:#231800}
 .aa-hd .aa-cta-in{display:none}
+.aa-hd .aa-cta2{background:none;border:1.5px solid rgba(201,162,75,.75);color:#F7F4EC}
+.aa-hd .aa-cta2:hover{background:rgba(201,162,75,.14);color:#F7F4EC}
+/* wide screens: the price list button stands in for the Prices link, and the bar tightens so both buttons fit */
+@media (min-width:1220px){
+  .aa-li-prices{display:none}
+  .aa-hd-in{gap:12px}
+  .aa-hd .aa-top{padding:0 8px}
+  .aa-hd .aa-cta{padding:0 15px}
+}
+.aa-ctas-in{display:flex;flex-direction:column;gap:10px}
+.aa-hd .aa-cta2 .aa-sm{display:none}
+@media (max-width:900px){.aa-hd .aa-cta2 .aa-lg{display:none}.aa-hd .aa-cta2 .aa-sm{display:inline}}
+/* narrow screens: the logo, both buttons and the menu button share one line, so everything gets a little smaller */
+@media (max-width:760px){.aa-hd-in{gap:8px}.aa-hd .aa-cta{padding:0 14px}.aa-hd .aa-logo span{font-size:18px}.aa-hd .aa-logo{gap:9px}}
 .aa-hd .aa-burger{display:none;align-items:center;justify-content:center;flex:none;width:48px;height:48px;margin:0 -10px 0 0;padding:0;border:0;border-radius:10px;background:none;box-shadow:none;color:#F7F4EC;cursor:pointer}
 .aa-burger .ic+.ic,.aa-hd[data-open] .aa-burger .ic:first-child{display:none}
 .aa-hd[data-open] .aa-burger .ic+.ic{display:block}
@@ -69,6 +83,7 @@ html{scroll-padding-top:92px}
   .aa-hd-in{padding:0 18px}
   .aa-menu{padding:8px 18px 28px}
   .aa-hd .aa-cta-bar{display:none}
+  .aa-hd .aa-cta2.aa-cta-bar{display:inline-flex;min-height:40px;padding:0 13px;margin:0 8px 0 auto;font-size:14px}
   .aa-cols,.aa-inds{grid-template-columns:minmax(0,1fr)}
   .aa-logo span{font-size:20px}
 }
@@ -235,3 +250,9 @@ html{scroll-padding-top:92px}
 .tier-price span[role=cell]{font-family:'Newsreader',Georgia,serif;font-size:21px;font-weight:500}
 .tier-row.tier-price:first-of-type,.tier-row.tier-price{background:transparent}
 @media (max-width:560px){.tier-row{grid-template-columns:minmax(0,1fr) 72px 72px;gap:10px;font-size:15.5px}.tier-price span[role=cell]{font-size:17px}}
+.aa-sb-note{margin-top:18px;font-size:16px;color:#4B5573;max-width:560px}
+.aa-contact > div > .aa-sb-h:first-child{margin-top:0}
+/* after the 640px header rules, so these win on the smallest phones */
+@media (max-width:480px){.aa-hd .aa-logo span{font-size:16.5px}.aa-hd .aa-logo svg{width:30px;height:30px}.aa-hd .aa-cta2.aa-cta-bar{padding:0 11px;margin-right:4px}}
+@media (max-width:400px){.aa-hd-in{gap:6px}.aa-hd .aa-logo{gap:7px}.aa-hd .aa-logo span{font-size:15.5px}.aa-hd .aa-cta2.aa-cta-bar{padding:0 9px;font-size:13.5px}}
+@media (max-width:359px){.aa-hd .aa-cta2.aa-cta-bar{display:none}}
