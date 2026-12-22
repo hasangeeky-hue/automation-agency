@@ -6,12 +6,29 @@
  * checks it, and hands it to inc/intake.php, which seals it and delivers it to our own server
  * (Anthropos Campaigns, form "service_book"). The server works out the country from the phone's
  * country code and emails the person their personal download link. The website keeps no copy.
+ *
+ * "Which service book?" (sb_for) is one of the six books by line of work in inc/book-families.php,
+ * or empty for the full book. The family pages link here with ?for=<slug>, which picks it in the form.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+require_once __DIR__ . '/book-families.php';
+
+/** The family the visitor chose, checked against the list; '' means the full service book. */
+function anthropos_book_family() {
+	$v = isset( $_POST['sb_for'] ) && is_string( $_POST['sb_for'] ) ? strtolower( trim( wp_unslash( $_POST['sb_for'] ) ) ) : '';
+	return array_key_exists( $v, anthropos_book_families() ) ? $v : '';
+}
+
+/** The service book page, keeping the visitor's choice of book. */
+function anthropos_book_url( $family ) {
+	$url = home_url( '/service-book/' );
+	return '' !== $family ? add_query_arg( 'for', $family, $url ) : $url;
+}
+
 /** Send the visitor back to the service book page with the result. */
 function anthropos_book_back( $result ) {
-	wp_safe_redirect( add_query_arg( 'book', $result, home_url( '/service-book/' ) ) . '#form' );
+	wp_safe_redirect( add_query_arg( 'book', $result, anthropos_book_url( anthropos_book_family() ) ) . '#form' );
 	exit;
 }
 
@@ -34,6 +51,7 @@ function anthropos_handle_book() {
 	$phone   = anthropos_contact_field( 'sb_phone', 40 );
 	$email   = isset( $_POST['sb_email'] ) && is_string( $_POST['sb_email'] ) ? sanitize_email( wp_unslash( $_POST['sb_email'] ) ) : '';
 	$updates = ! empty( $_POST['sb_updates'] );
+	$family  = anthropos_book_family();
 	if ( '' === $name || ! is_email( $email ) ) {
 		anthropos_book_back( 'error' );
 	}
@@ -53,7 +71,8 @@ function anthropos_handle_book() {
 	}
 	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 
-	$consent = 'I asked for the Anthropos Automation service book. My details are used to send it to me.';
+	$book    = '' !== $family ? 'service book for ' . strtolower( anthropos_book_families()[ $family ] ) : 'service book';
+	$consent = 'I asked for the Anthropos Automation ' . $book . '. My details are used to send it to me.';
 	if ( $updates ) {
 		$consent .= ' I ticked: Send me occasional updates about AI and automation. I can unsubscribe at any time.';
 	}
@@ -65,8 +84,9 @@ function anthropos_handle_book() {
 			'phone'    => $phone,
 			'business' => $company,
 			'updates'  => $updates ? 'yes' : 'no',
+			'family'   => $family,
 		),
-		home_url( '/service-book/' ),
+		anthropos_book_url( $family ),
 		$consent
 	);
 	$result = anthropos_intake_submit( $payload );

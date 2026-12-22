@@ -197,6 +197,42 @@
    "tpl": "plain",
    "title": "Prices and service book | Anthropos Automation",
    "desc": "Every Anthropos Automation price in one free service book: Website in 8 hours from $500, mini services from $350, add-ons, n8n on your own server and more."
+  },
+  "industries/urgent-repair": {
+   "file": "family-urgent-repair",
+   "tpl": "plain",
+   "title": "Urgent repair and emergency services: answer every panic call | Anthropos Automation",
+   "desc": "For plumbers, electricians, locksmiths and repair shops: missed callers get a message within minutes, WhatsApp answers at once, and a website built in 8 hours from $500."
+  },
+  "industries/home-services": {
+   "file": "family-home-services",
+   "tpl": "plain",
+   "title": "Home services and trades: answer every quote request first | Anthropos Automation",
+   "desc": "For roofers, cleaners, movers, painters and gardeners: every quote request answered and followed up while you are on site, and a website built in 8 hours from $500."
+  },
+  "industries/health-care": {
+   "file": "family-health-care",
+   "tpl": "plain",
+   "title": "Health and care practices: every patient enquiry answered | Anthropos Automation",
+   "desc": "For doctors, dentists, physiotherapists, vets and opticians: calls and enquiries answered and passed to your front desk. Patient records and your booking system stay where they are."
+  },
+  "industries/professional-services": {
+   "file": "family-professional-services",
+   "tpl": "plain",
+   "title": "Law, tax and professional services: be the first to answer | Anthropos Automation",
+   "desc": "For law firms, tax advisers, consultants, brokers and agents: every enquiry confirmed, sorted and followed up. Our agents never give legal, tax or financial advice."
+  },
+  "industries/local-business": {
+   "file": "family-local-business",
+   "tpl": "plain",
+   "title": "Local shops, food, beauty, fitness and learning: be found and answer | Anthropos Automation",
+   "desc": "For restaurants, shops, salons, gyms, schools and planners: set up to be found on Google and in AI answers, with every call and message answered while you serve the people in front of you."
+  },
+  "industries/online-and-growth": {
+   "file": "family-online-and-growth",
+   "tpl": "plain",
+   "title": "Online shops, creators and growing companies: see what every ad brings | Anthropos Automation",
+   "desc": "For online shops, e-commerce managers, creators, marketing teams, owners and founders: orders, ads, content and numbers connected on one screen, on accounts you own."
   }
  },
  "redirects": {

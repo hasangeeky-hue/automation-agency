@@ -36,6 +36,8 @@ html{scroll-padding-top:92px}
 .aa-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 28px}
 .aa-hd .aa-own{margin:0 0 10px;padding:0 10px 12px;border-bottom:1px solid #D9D2BE;font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.25;color:#0E1B3D;text-wrap:balance}
 .aa-cols .aa-own{min-height:62px}
+.aa-hd .aa-own2{margin-top:22px}
+.aa-ft-col .aa-ft-sub{margin:14px 0 2px;font-weight:650;font-size:14px;color:#C9A24B}
 .aa-panel li a{display:flex;align-items:flex-start;gap:12px;padding:10px;border-radius:10px;color:#0E1B3D;text-decoration:none;transition:background .15s}
 .aa-panel li a .ic{margin-top:1px;color:#7A5A12}
 .aa-panel li a span{display:block;min-width:0}
