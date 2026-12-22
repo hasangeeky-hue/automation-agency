@@ -191,6 +191,12 @@
    "tpl": "plain",
    "title": "See What Your Ads Bring: ad tracking and plain reports | Anthropos Automation",
    "desc": "Every booking or order traced to the ad that started it, Google tracking set up properly with consent, and a monthly report on what each customer cost."
+  },
+  "service-book": {
+   "file": "service-book",
+   "tpl": "plain",
+   "title": "Prices and service book | Anthropos Automation",
+   "desc": "Every Anthropos Automation price in one free service book: Website in 8 hours from $500, mini services from $350, add-ons, n8n on your own server and more."
   }
  },
  "redirects": {

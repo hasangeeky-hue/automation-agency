@@ -80,8 +80,8 @@
   document.addEventListener("submit", function (e) {
     var f = e.target;
     if (!f || !f.closest) return;
-    if (f.hasAttribute("data-aa-contact")) {
-      var t = f.querySelector('[name="ct_t"]');
+    if (f.hasAttribute("data-aa-contact") || f.hasAttribute("data-aa-book")) {
+      var t = f.querySelector('[name="ct_t"],[name="sb_t"]');
       if (t) t.value = String(Math.round((Date.now() - loaded) / 1000));
       return;
     }
@@ -110,6 +110,18 @@
     var topic = q ? q.get("topic") : null, sel = form.querySelector('[name="ct_topic"]');
     if (topic && sel) {
       for (var j = 0; j < sel.options.length; j++) if (sel.options[j].value === topic) sel.selectedIndex = j;
+    }
+  }
+
+  /* ----- 4. service book form ----- */
+  var book = document.querySelector("[data-aa-book]");
+  if (book) {
+    var bq;
+    try { bq = new URLSearchParams(location.search); } catch (err) { bq = null; }
+    var res = bq ? bq.get("book") : null;
+    if (res !== null) {
+      var bn = book.querySelector('[data-aa-note="' + res.replace(/[^a-z0-9]/g, "") + '"]');
+      if (bn) bn.hidden = false;
     }
   }
 })();

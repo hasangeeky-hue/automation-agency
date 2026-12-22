@@ -1,0 +1,67 @@
+<main class="aa-pg">
+<section class="aa-pg-top">
+<div class="aa-arc" aria-hidden="true"></div>
+<div>
+<nav aria-label="You are here" class="aa-crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Prices and service book</span></nav>
+<h1>Our prices are open. Here is every one of them.</h1>
+<p>We never hide a price and we never charge for what does not solve your problem. Our service book lists every service, what it costs, what it includes and what it does not. Leave your details and we send it to your inbox.</p>
+</div>
+</section>
+
+<div class="aa-contact">
+<div>
+<h2>Starting prices</h2>
+<table class="aa-prices">
+<caption>One-time prices in US dollars. You can also pay in euros.</caption>
+<thead><tr><th scope="col">Service</th><th scope="col">From</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="/services/website-in-8-hours/">Website in 8 hours</a></th><td>$500</td></tr>
+<tr><th scope="row">Mini services</th><td>$350</td></tr>
+<tr><th scope="row">Add-ons</th><td>$250</td></tr>
+<tr><th scope="row">n8n on your own server</th><td>$2,000</td></tr>
+<tr><th scope="row">Business development pack</th><td>$2,000</td></tr>
+<tr><th scope="row">Custom workflows</th><td>Priced after a free consultation</td></tr>
+</tbody>
+</table>
+
+<h2 class="aa-sb-h">What is inside the service book</h2>
+<ul class="aa-sb-list">
+<li>Every price, in US dollars (you can also pay in euros)</li>
+<li>What each service includes, and what it does not</li>
+<li>Which service fits which problem</li>
+<li>How a project runs, from the first call to the handover</li>
+<li>What we never do</li>
+</ul>
+
+<div class="aa-qa">
+<h2>Before you ask</h2>
+<h3>Why do you ask for my details?</h3>
+<p>So we can send the service book to you, and so you can reply to us directly if one problem stands out. We never sell or share your details.</p>
+<h3>Do I have to book a call?</h3>
+<p>No. Read the service book first. <button type="button" class="aa-linkbtn" data-open-consult>Book a free consultation</button> only if you want to.</p>
+<h3>Are these the real prices?</h3>
+<p>Yes. The price in the service book is the price you pay for that service. Your own running costs, such as hosting and AI usage, are paid by you directly to the provider.</p>
+</div>
+</div>
+
+<form id="form" class="aa-form" method="post" action="/wp-admin/admin-post.php" data-aa-book>
+<input type="hidden" name="action" value="anthropos_book">
+<input type="hidden" name="sb_t" value="">
+<div class="aa-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="sb_website" tabindex="-1" autocomplete="off"></label></div>
+<h2 class="aa-form-h">Get the service book</h2>
+<div class="aa-note aa-note-ok" data-aa-note="sent" role="status" hidden><b>Check your inbox.</b> Your service book is on its way. If it has not arrived in a few minutes, look in your spam folder or write to <a href="mailto:contact@anthropos-automation.com">contact@anthropos-automation.com</a>.</div>
+<div class="aa-note aa-note-err" data-aa-note="error" role="alert" hidden><b>Your request was not sent.</b> Please enter your name and a valid email address, and send it again.</div>
+<div class="aa-note aa-note-err" data-aa-note="phone" role="alert" hidden><b>Your request was not sent.</b> Please write your phone number with its country code, for example +1 for the United States or +44 for the United Kingdom.</div>
+<div class="aa-note aa-note-err" data-aa-note="limit" role="alert" hidden><b>Your request was not sent.</b> Too many requests came from your connection in the last hour. Please try again later, or write to <a href="mailto:contact@anthropos-automation.com">contact@anthropos-automation.com</a>.</div>
+<div class="aa-f"><label for="sb_name">Your name</label><input id="sb_name" name="sb_name" type="text" autocomplete="name" maxlength="120" required></div>
+<div class="aa-f"><label for="sb_email">Your email</label><input id="sb_email" name="sb_email" type="email" autocomplete="email" maxlength="160" required></div>
+<div class="aa-f"><label for="sb_phone">Your phone, with country code</label><input id="sb_phone" name="sb_phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+1 555 123 4567" pattern="\s*(\+|00).{7,}" title="Start with + and your country code, for example +1" required></div>
+<div class="aa-f"><label for="sb_company">Company <small>(optional)</small></label><input id="sb_company" name="sb_company" type="text" autocomplete="organization" maxlength="160"></div>
+<label class="aa-check"><input type="checkbox" name="sb_updates" value="1"><span>Send me occasional updates about AI and automation. You can unsubscribe at any time.</span></label>
+<button type="submit">Send me the service book</button>
+<p class="aa-after">We use your details to send you the service book and, if you ticked the box, occasional updates. Nothing else. <a href="/privacy-policy/#service-book">Privacy policy</a></p>
+</form>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://anthropos-automation.com/"},{"@type":"ListItem","position":2,"name":"Prices and service book","item":"https://anthropos-automation.com/service-book/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do you ask for my details?","acceptedAnswer":{"@type":"Answer","text":"So we can send the service book to you, and so you can reply to us directly if one problem stands out. We never sell or share your details."}},{"@type":"Question","name":"Do I have to book a call?","acceptedAnswer":{"@type":"Answer","text":"No. Read the service book first. Book a free consultation only if you want to."}},{"@type":"Question","name":"Are these the real prices?","acceptedAnswer":{"@type":"Answer","text":"Yes. The price in the service book is the price you pay for that service. Your own running costs, such as hosting and AI usage, are paid by you directly to the provider."}}]}</script>
+</main>

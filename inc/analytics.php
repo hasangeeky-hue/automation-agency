@@ -125,7 +125,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  * Each generate_lead also sends the Google Ads conversion "Consultation request" (aaAdsLead).
  *
  *   generate_lead       a consultation was sent (form: consultation, with pack and problem),
- *                       or the contact form was sent (form: contact)
+ *                       or the contact form was sent (form: contact), or the service book was requested
+ *                       (form: service_book; GA4 only, no Google Ads conversion until the owner decides)
  *   sign_up             the newsletter form was sent (method: newsletter)
  *   consultation_opened the consultation pop-up opened (source: where it was opened from)
  *   consultation_step   a step of the pop-up was reached (step: 1 to 4)
@@ -146,6 +147,9 @@ function anthropos_gtm_events() {
   if (q && q.get('sent') === '1' && /\/contact\/?$/.test(location.pathname)) {
     T('generate_lead', { form: 'contact' });
     if (window.aaAdsLead) { window.aaAdsLead(); }
+  }
+  if (q && q.get('book') === 'sent' && /\/service-book\/?$/.test(location.pathname)) {
+    T('generate_lead', { form: 'service_book' });
   }
   if (q && q.get('nl') === 'ok') { T('sign_up', { method: 'newsletter' }); }
   document.addEventListener('click', function(e){

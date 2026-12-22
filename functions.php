@@ -49,6 +49,7 @@ require_once get_template_directory() . '/inc/content-seed-batch22.php';
 require_once get_template_directory() . '/inc/content-seed-batch23.php';
 require_once get_template_directory() . '/inc/intake.php';
 require_once get_template_directory() . '/inc/consultation.php';
+require_once get_template_directory() . '/inc/servicebook.php';
 require_once get_template_directory() . '/inc/diagrams.php';
 require_once get_template_directory() . '/inc/analytics.php';
 require_once get_template_directory() . '/inc/newsletter.php';
