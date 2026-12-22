@@ -82,9 +82,8 @@ function anthropos_consultation_fields() {
 		array( 'key' => 'goal', 'type' => 'radio', 'req' => true, 'step' => 2,
 			'label' => 'What would help most?',
 			'opts'  => array(
-				'Quick Website: a website live in 8 hours',
-				'Growth Website: a page for every service, built to be found',
-				'AI Website: a website that works for you every day',
+				'Website in 8 hours, Standard: your design, built secure and tracked',
+				'Website in 8 hours, Pro: also set up to be found on Google and in AI answers',
 				'Get Found: on Google and in AI answers',
 				'See What Your Ads Bring: tracking and plain reports',
 				'Answer Every Customer: email, WhatsApp and calls',
@@ -92,7 +91,7 @@ function anthropos_consultation_fields() {
 				'Put Your AI to Work: your own AI set up for you',
 				'Not sure yet, please advise me',
 			),
-			'keys'  => array( 'quick', 'growth', 'aiweb', 'found', 'ads', 'answer', 'shop', 'ai', 'unsure' ),
+			'keys'  => array( 'web8std', 'web8pro', 'found', 'ads', 'answer', 'shop', 'ai', 'unsure' ),
 		),
 		array( 'key' => 'segment', 'type' => 'radio', 'req' => true, 'step' => 3,
 			'label' => 'Which best describes your business?',
@@ -287,9 +286,9 @@ function anthropos_consultation_modal() {
 		var T=function(n,p){ if(window.aaTrack){ window.aaTrack(n,p); } };
 		var form=modal.querySelector('[data-cw]'), steps=form?form.querySelectorAll('.cw-step'):[], cur=1, N=steps.length;
 		// Which pack a page is about, so the pop-up opens with it already chosen.
-		var PAGE_PACK={'website-in-8-hours':'quick','get-found':'found','ad-tracking':'ads','seo-automation':'found','website-automation':'answer','ad-tracking-automation':'ads','live-google-tracking':'ads','email-automation':'answer','whatsapp-automation':'answer','ecommerce-automation':'shop','ecommerce-auto-setup':'shop','database-automation':'shop','online-shops':'shop','ai-search-visibility':'found','website-rebuild':'found','marketing-reports':'ads','call-automation':'answer','ai-assistant-setup':'ai'};
+		var PAGE_PACK={'website-in-8-hours':'web8std','get-found':'found','ad-tracking':'ads','seo-automation':'found','website-automation':'answer','ad-tracking-automation':'ads','live-google-tracking':'ads','email-automation':'answer','whatsapp-automation':'answer','ecommerce-automation':'shop','ecommerce-auto-setup':'shop','database-automation':'shop','online-shops':'shop','ai-search-visibility':'found','website-rebuild':'found','marketing-reports':'ads','call-automation':'answer','ai-assistant-setup':'ai'};
 		// The pack that fits each problem, marked "Suggested for you" on step 2.
-		var SUGGEST={found:'found',ads:'ads',answer:'answer',office:'ai',start:'quick',other:'unsure'};
+		var SUGGEST={found:'found',ads:'ads',answer:'answer',office:'ai',start:'web8std',other:'unsure'};
 		function pagePack(){
 			try{ var q=new URLSearchParams(location.search).get('pack'); if(q) return q; }catch(e){}
 			var parts=location.pathname.replace(/\/+$/,'').split('/'); return PAGE_PACK[parts[parts.length-1]]||'';

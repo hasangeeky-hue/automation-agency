@@ -178,7 +178,7 @@
    "file": "packs",
    "tpl": "plain",
    "title": "Packs: done-for-you automation for small businesses | Anthropos Automation",
-   "desc": "Pick the pack that fits your problem: a website pack if you need a website, or a problem pack to get found, see what your ads bring, answer every customer or run your shop."
+   "desc": "Pick the pack that fits your problem: a website in 8 hours if you need one, or a problem pack to get found, see what your ads bring, answer every customer or run your shop."
   },
   "packs/get-found": {
    "file": "pack-get-found",
