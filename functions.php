@@ -399,8 +399,8 @@ function anthropos_faq_data() {
 			array( 'Do I see it before my customers do?', 'Yes. We connect your tools and show you everything on your dashboard before it touches a customer.' ),
 		),
 		'servicesScope' => array(
-			array( 'Which automations do you offer?', 'Ten, and all of them report to the same dashboard: website in under 8 hours, SEO automation, website automation, ad tracking automation, live Google tracking, email automation, WhatsApp automation, e-commerce automation, e-commerce auto-setup and database automation.' ),
-			array( 'Do I have to take all ten?', 'No. Start with the one that hurts most. Each one plugs into the same dashboard, so adding the next is easy. Most clients start with two or three.' ),
+			array( 'Which automations do you offer?', 'Fifteen, and all of them report to the same dashboard: website in under 8 hours, website rebuild and speed, SEO automation, AI search visibility, website automation, ad tracking automation, live Google tracking, marketing reports, email automation, WhatsApp automation, call automation, e-commerce automation, e-commerce auto-setup, database automation and AI assistant setup.' ),
+			array( 'Do I have to take all fifteen?', 'No. Start with the one that hurts most. Each one plugs into the same dashboard, so adding the next is easy. Most clients start with two or three.' ),
 			array( 'Which kinds of business do you work with?', 'Restaurants, medical practices, law firms, online shops, tax advisers and accountants, content creators and marketing teams. The system is the same. The agents, the words and the dashboard are made for your trade.' ),
 			array( 'Do you also run my ads?', 'Yes, if you want that. Our team plans and runs Google and Meta campaigns. The tracking works whether we run them or you do.' ),
 			array( 'Can you build my online shop?', 'Yes, on Shopify. It is built and connected inside your own accounts, tested with a real order, and most complete shops go live in about four weeks.' ),
