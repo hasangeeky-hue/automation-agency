@@ -222,3 +222,14 @@ html{scroll-padding-top:92px}
 .cc-banner:not([hidden]) ~ .cw-float{display:none}
 @media (max-width:640px){.cw-float{left:16px;right:16px;bottom:14px;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.cw-float{transition:none}}
+
+/* Standard and Pro table on the Website in 8 hours page (ServicePage, tiers) */
+.tiers{margin-top:36px;border-top:2px solid #0E1B3D}
+.tier-row{display:grid;grid-template-columns:minmax(0,1fr) 112px 112px;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid #E2DCCB;font-size:17px}
+.tier-row span[role=cell],.tier-row span[role=columnheader]:not(:first-child){text-align:center;font-weight:700}
+.tier-head{font-size:15px;font-weight:650;color:#4B5573}
+.tier-head span{font-weight:650}
+.tier-price{font-weight:650}
+.tier-price span[role=cell]{font-family:'Newsreader',Georgia,serif;font-size:21px;font-weight:500}
+.tier-row.tier-price:first-of-type,.tier-row.tier-price{background:transparent}
+@media (max-width:560px){.tier-row{grid-template-columns:minmax(0,1fr) 72px 72px;gap:10px;font-size:15.5px}.tier-price span[role=cell]{font-size:17px}}
