@@ -23,13 +23,21 @@ while ( have_posts() ) : the_post();
 		// Prefer the /services/{slug}/ segment page; fall back to a top-level
 		// service page (e.g. Business Launch at /business-launch/); else default.
 		$seg_page = get_page_by_path( 'services/' . $cat->slug );
+		if ( $seg_page && 'publish' !== $seg_page->post_status ) { $seg_page = null; } // a draft page would 404
 		$top_page = $seg_page ? null : get_page_by_path( $cat->slug );
+		if ( $top_page && 'publish' !== $top_page->post_status ) { $top_page = null; }
 		if ( $seg_page )      { $svc_url = get_permalink( $seg_page ); }
 		elseif ( $top_page )  { $svc_url = get_permalink( $top_page ); }
-		else                  { $svc_url = home_url( '/services/' . $cat->slug . '/' ); }
+		else {
+			// No page for this category: use it only if the theme redirects it somewhere real, else the services hub.
+			$try     = home_url( '/services/' . $cat->slug . '/' );
+			$svc_url = ( function_exists( 'anthropos_seo_final_url' ) && anthropos_seo_final_url( $try ) !== $try ) ? $try : home_url( '/services/' );
+		}
 		$svc_label = $cat->name;
 	}
 	if ( ! $svc_url ) { $svc_url = home_url( '/services/' ); $svc_label = 'our services'; }
+	// Link the final address, not one that answers 301 (old category pages were merged).
+	if ( function_exists( 'anthropos_seo_final_url' ) ) { $svc_url = anthropos_seo_final_url( $svc_url ); }
 
 	// Split the article into blocks: intro (before first H2), then one per H2 section.
 	$raw   = get_the_content();

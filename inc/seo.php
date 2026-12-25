@@ -558,3 +558,24 @@ function anthropos_seo_postbatch3_apply() {
 	if ( $done >= count( anthropos_seo_postbatch3() ) ) { update_option( 'anthropos_seo_postbatch3', gmdate( 'c' ), true ); }
 }
 add_action( 'init', 'anthropos_seo_postbatch3_apply', 29 );
+
+/**
+ * Where a site path finally lands after the theme's own redirects (routes.json and the moved lists),
+ * so links can point at the final address instead of one that answers 301. Returns a full URL.
+ */
+function anthropos_seo_final_url( $url ) {
+	$home = untrailingslashit( home_url() );
+	if ( 0 !== strpos( $url, $home ) ) { return $url; }
+	$path  = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+	$rd    = function_exists( 'anthropos_rd_data' ) ? anthropos_rd_data() : array( 'redirects' => array() );
+	$rd    = isset( $rd['redirects'] ) && is_array( $rd['redirects'] ) ? $rd['redirects'] : array();
+	$moved = anthropos_seo_moved() + anthropos_seo_moved_posts() + anthropos_seo_moved_price() + anthropos_seo_moved_p1() + anthropos_seo_moved_p2();
+	$seen  = array();
+	for ( $i = 0; $i < 5 && ! isset( $seen[ $path ] ); $i++ ) {
+		$seen[ $path ] = true;
+		if ( isset( $rd[ $path ] ) )         { $path = trim( (string) $rd[ $path ], '/' ); }
+		elseif ( isset( $moved[ $path ] ) ) { $path = trim( (string) $moved[ $path ], '/' ); }
+		else { break; }
+	}
+	return '' === $path ? home_url( '/' ) : home_url( '/' . $path . '/' );
+}
