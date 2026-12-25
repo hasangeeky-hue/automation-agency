@@ -500,3 +500,61 @@ function anthropos_seo_p2_apply() {
 	update_option( 'anthropos_seo_p2', gmdate( 'c' ), true );
 }
 add_action( 'init', 'anthropos_seo_p2_apply', 28 );
+
+/** Post batch 3 (approved 25 Dec 2026): the 5 posts kept from P2, rewritten. Text in redesign/posts/<slug>.html. */
+function anthropos_seo_postbatch3() {
+	return array(
+		'guide-automated-review-requests' => array(
+			'title'   => 'How to ask customers for Google reviews (and automate it fairly)',
+			'excerpt' => 'How to ask for Google reviews: when to ask, what to say, where to find your review link, and how to automate requests without breaking Google\'s rules.',
+		),
+		'guide-service-quote-follow-up' => array(
+			'title'   => 'How to follow up on a quote or proposal (with email templates)',
+			'excerpt' => 'When to follow up on a quote, what to write in each email, when to stop, and how to automate quote follow-up so no estimate goes quiet.',
+		),
+		'guide-service-booking-reminders' => array(
+			'title'   => 'How to reduce no-shows: appointment reminders that work (with text examples)',
+			'excerpt' => 'How to reduce no-shows and late cancellations: when to send appointment reminders, text message examples, easy rescheduling and a fair cancellation policy.',
+		),
+		'guide-regulated-after-hours' => array(
+			'title'   => 'After-hours answering for law firms: answering service, voicemail or automation?',
+			'excerpt' => 'How a law firm can answer calls after hours: answering service, voicemail, text back and instant form replies compared, and what must stay with a lawyer.',
+		),
+		'guide-regulated-conflict-checks' => array(
+			'title'   => 'How law firms run conflict checks: a practical process for small firms',
+			'excerpt' => 'How a small law firm runs a conflict check: which names to collect, when to run it, what to record, and how intake automation helps without deciding.',
+		),
+	);
+}
+
+/** Runs once: new title, text and excerpt for the 5 posts, written straight to the database (see batch 2). The old ones are kept in post meta for undo. */
+function anthropos_seo_postbatch3_apply() {
+	if ( get_option( 'anthropos_seo_postbatch3' ) ) { return; }
+	global $wpdb;
+	$now  = current_time( 'mysql' );
+	$gmt  = current_time( 'mysql', 1 );
+	$done = 0;
+	foreach ( anthropos_seo_postbatch3() as $slug => $m ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( ! $post ) { continue; }
+		if ( get_post_meta( $post->ID, '_anthropos_before_postbatch3', true ) ) { $done++; continue; }
+		$file = get_template_directory() . '/redesign/posts/' . $slug . '.html';
+		if ( ! is_readable( $file ) ) { continue; }
+		$html = (string) file_get_contents( $file );
+		if ( strlen( $html ) < 1500 ) { continue; }
+		add_post_meta( $post->ID, '_anthropos_before_postbatch3', wp_slash( wp_json_encode( array(
+			'title' => $post->post_title, 'content' => $post->post_content, 'excerpt' => $post->post_excerpt,
+		) ) ), true );
+		$wpdb->update( $wpdb->posts, array(
+			'post_title'        => $m['title'],
+			'post_content'      => $html,
+			'post_excerpt'      => $m['excerpt'],
+			'post_modified'     => $now,
+			'post_modified_gmt' => $gmt,
+		), array( 'ID' => $post->ID ) );
+		clean_post_cache( $post->ID );
+		$done++;
+	}
+	if ( $done >= count( anthropos_seo_postbatch3() ) ) { update_option( 'anthropos_seo_postbatch3', gmdate( 'c' ), true ); }
+}
+add_action( 'init', 'anthropos_seo_postbatch3_apply', 29 );
