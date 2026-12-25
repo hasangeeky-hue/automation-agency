@@ -47,7 +47,7 @@ function anthropos_seo_moved() {
 
 function anthropos_seo_redirect() {
 	if ( is_admin() || ! function_exists( 'anthropos_rd_path' ) ) { return; }
-	$moved = anthropos_seo_moved() + anthropos_seo_moved_posts() + anthropos_seo_moved_price() + anthropos_seo_moved_p1();
+	$moved = anthropos_seo_moved() + anthropos_seo_moved_posts() + anthropos_seo_moved_price() + anthropos_seo_moved_p1() + anthropos_seo_moved_p2();
 	$path  = anthropos_rd_path();
 	if ( '' !== $path && isset( $moved[ $path ] ) ) {
 		$to = '' === $moved[ $path ] ? home_url( '/' ) : home_url( '/' . $moved[ $path ] . '/' );
@@ -420,3 +420,83 @@ function anthropos_seo_p1_apply() {
 	update_option( 'anthropos_seo_p1', gmdate( 'c' ), true );
 }
 add_action( 'init', 'anthropos_seo_p1_apply', 27 );
+
+/** Batch P2 (approved 25 Dec 2026): 56 thin posts merged into the page or guide that covers the topic. See anthropos-seo/content/batch-P2-posts-2026-12-25.md. */
+function anthropos_seo_moved_p2() {
+	return array(
+		'blog-config-saves-api-cost'                                                                           => 'blog-n8n-cost-own-vps-explained',
+		'blog-launch-company-formation'                                                                        => 'automated-company-formation-what-founders-should-know-before-they-start',
+		'blog-regulated-first-reply-wins'                                                                      => 'guide-b2b-speed-to-lead',
+		'guide-auditable-ai-replies-compliant'                                                                 => 'industries/professional-services',
+		'guide-b2b-onboarding'                                                                                 => 'services/email-automation',
+		'guide-b2b-proposal-follow-up'                                                                         => 'guide-service-quote-follow-up',
+		'guide-cohort-reminder-system'                                                                         => 'industries/content-creators',
+		'guide-creator-audience-to-clients'                                                                    => 'industries/content-creators',
+		'guide-creator-course-retention'                                                                       => 'industries/content-creators',
+		'guide-creator-launch-follow-up'                                                                       => 'industries/content-creators',
+		'guide-creator-repetitive-dms'                                                                         => 'guide-reply-comments-dms-your-voice',
+		'guide-day-one-systems-setup'                                                                          => 'automated-company-formation-what-founders-should-know-before-they-start',
+		'guide-ecommerce-abandoned-carts'                                                                      => 'industries/online-shops',
+		'guide-ecommerce-back-office'                                                                          => 'services/ecommerce-automation',
+		'guide-ecommerce-support-speed'                                                                        => 'industries/online-shops',
+		'guide-followers-into-booked-calls'                                                                    => 'industries/content-creators',
+		'guide-freelance-lead-qualification'                                                                   => 'services/website-automation',
+		'guide-freelance-onboarding'                                                                           => 'services/email-automation',
+		'guide-freelance-proposal-follow-up'                                                                   => 'guide-service-quote-follow-up',
+		'guide-idea-to-inbox-lead-capture'                                                                     => 'services/website-automation',
+		'guide-intake-to-invoice-one-dashboard'                                                                => 'services/database-automation',
+		'guide-launch-automation-day-one'                                                                      => 'automated-company-formation-what-founders-should-know-before-they-start',
+		'guide-launch-bank-payments'                                                                           => 'automated-company-formation-what-founders-should-know-before-they-start',
+		'guide-launch-website-brand'                                                                           => 'services/website-in-8-hours',
+		'guide-lead-to-nurture-handoff'                                                                        => 'services/email-automation',
+		'guide-medical-after-hours-booking'                                                                    => 'industries/medical-practices',
+		'guide-medical-no-shows'                                                                               => 'industries/medical-practices',
+		'guide-medical-patient-recall'                                                                         => 'industries/medical-practices',
+		'guide-multistakeholder-deal-nurture'                                                                  => 'guide-b2b-stalled-deals',
+		'guide-one-trigger-every-channel'                                                                      => 'services',
+		'guide-quote-to-booking-engine'                                                                        => 'guide-service-quote-follow-up',
+		'guide-reactivation-sequence-appointments'                                                             => 'industries/medical-practices',
+		'guide-reengage-quiet-pipeline'                                                                        => 'guide-b2b-stalled-deals',
+		'guide-regulated-chasing-paperwork'                                                                    => 'industries/tax-advisers',
+		'guide-regulated-client-intake'                                                                        => 'industries/law-firms',
+		'guide-regulated-client-no-shows'                                                                      => 'guide-service-booking-reminders',
+		'guide-regulated-deadline-tracking'                                                                    => 'industries/professional-services',
+		'guide-regulated-document-drafting'                                                                    => 'industries/professional-services',
+		'guide-regulated-inbox-triage'                                                                         => 'services/email-automation',
+		'guide-regulated-invoicing-payment'                                                                    => 'industries/professional-services',
+		'guide-regulated-missed-calls'                                                                         => 'services/call-automation',
+		'guide-regulated-proposal-follow-up'                                                                   => 'guide-service-quote-follow-up',
+		'guide-regulated-repeat-questions'                                                                     => 'industries/professional-services',
+		'guide-regulated-reviews-referrals'                                                                    => 'guide-automated-review-requests',
+		'guide-regulated-scheduling'                                                                           => 'industries/professional-services',
+		'guide-regulated-secure-documents'                                                                     => 'industries/tax-advisers',
+		'guide-regulated-slow-first-reply'                                                                     => 'guide-b2b-speed-to-lead',
+		'guide-regulated-status-updates'                                                                       => 'industries/professional-services',
+		'guide-regulated-time-capture'                                                                         => 'industries/professional-services',
+		'guide-replace-developer-dependency'                                                                   => 'blog-build-automation-yourself-or-hire',
+		'guide-screen-route-regulated-inquiries'                                                               => 'industries/law-firms',
+		'guide-service-missed-calls-onsite'                                                                    => 'services/call-automation',
+		'guide-service-reviews-repeat'                                                                         => 'guide-automated-review-requests',
+		'guide-winback-repeat-customers'                                                                       => 'guide-ecommerce-repeat-customers',
+		'how-small-service-businesses-can-automate-the-repetitive-work-without-a-tech-team'                    => 'services',
+		'stop-losing-leads-to-slow-replies-a-practical-guide-to-whole-business-automation-for-service-firms'   => 'guide-b2b-speed-to-lead',
+	);
+}
+
+/** Runs once: the 56 posts to draft, 20 per request, old status kept in post meta for undo (same as P1). */
+function anthropos_seo_p2_apply() {
+	if ( get_option( 'anthropos_seo_p2' ) ) { return; }
+	global $wpdb;
+	$work = 0;
+	foreach ( array_keys( anthropos_seo_moved_p2() ) as $slug ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( ! $post || 'publish' !== $post->post_status ) { continue; }
+		if ( $work >= 20 ) { return; }
+		add_post_meta( $post->ID, '_anthropos_status_before_p2', 'publish', true );
+		$wpdb->update( $wpdb->posts, array( 'post_status' => 'draft' ), array( 'ID' => $post->ID ) );
+		clean_post_cache( $post->ID );
+		$work++;
+	}
+	update_option( 'anthropos_seo_p2', gmdate( 'c' ), true );
+}
+add_action( 'init', 'anthropos_seo_p2_apply', 28 );

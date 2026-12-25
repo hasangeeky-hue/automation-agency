@@ -71,7 +71,7 @@ NOSITE
 ],
 start: ["email", "whatsapp", "web8"],
 others: [["law", "Every enquiry confirmed and sorted by matter before it reaches a lawyer."], ["tax", "Documents requested and chased for you, even in peak season."]],
-read: [["Patient Follow-Up Automation", "/guide-patient-followup-runs-itself/", "A guide for medical practices."], ["Reactivation sequence for appointments", "/guide-reactivation-sequence-appointments/", "A guide for medical practices."]]
+read: [["Patient Follow-Up Automation", "/guide-patient-followup-runs-itself/", "A guide for medical practices."]]
 },
 closeTitle: "See it on your own practice."
 },
@@ -133,7 +133,7 @@ NOSITE
 ],
 start: ["email", "webauto", "ads"],
 others: [["tax", "Documents requested and chased for you, even in peak season."], ["clinic", "New-patient enquiries confirmed within a minute. Records stay in your practice software."]],
-read: [["AI screens regulated inquiries 24/7", "/guide-screen-route-regulated-inquiries/", REG], ["Auditable AI Replies for Compliant Automation", "/guide-auditable-ai-replies-compliant/", REG]]
+read: [["Law Firm Lead Generation Automation", "/guide-law-firm-lead-generation-automation/", "A guide for law firms."], ["After-Hours Enquiries for Regulated Firms", "/guide-regulated-after-hours/", "A guide for regulated professions."]]
 },
 closeTitle: "See it on your own firm."
 },
@@ -195,7 +195,7 @@ notfit: [
 ],
 start: ["ecom", "email", "ads"],
 others: [["marketing", "One live view of every channel, instead of a report built by hand each Monday."], ["creator", "Sponsor emails, publishing and numbers handled, so you can get back to making things."]],
-read: [["Win Back Repeat Customers", "/guide-winback-repeat-customers/", "A guide for online shops."]]
+read: [["E-commerce repeat customers: AI follow-up", "/guide-ecommerce-repeat-customers/", "A guide for online shops."]]
 },
 closeTitle: "See it on your own shop."
 },
@@ -257,7 +257,7 @@ NOSITE
 ],
 start: ["email", "db", "webauto"],
 others: [["law", "Every enquiry confirmed and sorted by matter before it reaches a lawyer."], ["clinic", "New-patient enquiries confirmed within a minute. Records stay in your practice software."]],
-read: [["Stop chasing paperwork: AI follow-up for regulated firms", "/guide-regulated-chasing-paperwork/", REG], ["FAQ automation for regulated industries", "/guide-regulated-repeat-questions/", REG]]
+read: [["KYC and AML Automation for Regulated Business", "/guide-regulated-kyc-aml/", "A guide for regulated professions."], ["Data re-keying automation for regulated businesses", "/guide-regulated-data-rekeying/", "A guide for regulated professions."]]
 },
 closeTitle: "See it on your own practice."
 },
@@ -315,7 +315,7 @@ notfit: [
 ],
 start: ["email", "webauto", "google"],
 others: [["marketing", "One live view of every channel, instead of a report built by hand each Monday."], ["shop", "Orders, stock, ads and customer questions in one place, instead of six browser tabs."]],
-read: [["Turn followers into booked calls", "/guide-followers-into-booked-calls/", "A guide for creators and coaches."], ["Cohort Reminder System", "/guide-cohort-reminder-system/", "A guide for creators and coaches."]]
+read: [["AI replies to comments and DMs in your voice", "/guide-reply-comments-dms-your-voice/", "A guide for creators and coaches."], ["Turn Blog Into Social Posts Automatically", "/guide-blog-into-ten-social-posts/", "A guide for creators and coaches."]]
 },
 closeTitle: "See it on your own audience."
 },
@@ -373,7 +373,7 @@ notfit: [
 ],
 start: ["ads", "google", "seo"],
 others: [["shop", "Orders, stock, ads and customer questions in one place, instead of six browser tabs."], ["creator", "Sponsor emails, publishing and numbers handled, so you can get back to making things."]],
-read: [["Lead-to-nurture handoff: stop losing signups", "/guide-lead-to-nurture-handoff/", "A guide to marketing follow-up."]]
+read: [["n8n vs Zapier vs Make", "/blog-n8n-vs-zapier-vs-make/", "A guide to choosing an automation tool."]]
 },
 closeTitle: "See it on your own numbers."
 }

@@ -57,7 +57,7 @@ limits: ["We do not put anything live before you approve it.", "We do not design
 next: [
 ["Goes well with", [["Website automation", "/services/website-automation/", "Forms that reply, book and update your records."], ["SEO automation", "/services/seo-automation/", "Your pages checked and fixes drafted every week."], ["Live Google tracking", "/services/live-google-tracking/", "See who is on your new site and how they found you."]]],
 ["See it in your kind of business", [["Restaurants", "/industries/restaurants/", "Menu, opening hours and a booking page that load fast on a phone."], ["Medical practices", "/industries/medical-practices/", "Credentials, services and how to book, readable on a phone."], ["Law firms", "/industries/law-firms/", "Practice-area pages that answer the question people actually ask."], ["Content creators", "/industries/content-creators/", "A landing page built around proof and one clear promise."]]],
-["Read more", [["Website and Brand Launch Guide", "/guide-launch-website-brand/", "A guide for new businesses."]]]
+["Read more", [["New founder trap: launch your business without the chaos", "/blog-new-founder-launch-trap/", "A guide for new businesses."]]]
 ]
 }
 },
@@ -210,7 +210,7 @@ limits: [
 next: [
 ["Goes well with", [["Website in under 8 hours", "/services/website-in-8-hours/", "If you need a new site first, live the same working day."], ["Email automation", "/services/email-automation/", "The same follow-up for messages that arrive by email."], ["Database automation", "/services/database-automation/", "Every form and booking saved to one customer record."]]],
 ["See it in your kind of business", [["Law firms", "/industries/law-firms/", "A case form that sorts each enquiry before it reaches you."], ["Tax advisers and accountants", "/industries/tax-advisers/", "An intake form that sorts each enquiry before it reaches you."], ["Content creators", "/industries/content-creators/", "Your lead magnet delivered the second someone signs up."], ["Marketing teams", "/industries/marketing-teams/", "Forms that send every lead to the right place."]]],
-["Read more", [["Lead capture automation for solo operators", "/guide-idea-to-inbox-lead-capture/", "A guide for new businesses."], ["Quote to Booking Engine", "/guide-quote-to-booking-engine/", "A guide for service businesses."]]]
+["Read more", [["Quote Follow-Up Automation", "/guide-service-quote-follow-up/", "A guide for service businesses."], ["Speed to lead: why first response wins", "/guide-b2b-speed-to-lead/", "A guide to faster replies."]]]
 ]
 }
 },
@@ -438,7 +438,7 @@ limits: [
 next: [
 ["Goes well with", [["WhatsApp automation", "/services/whatsapp-automation/", "The same rules for your chats: answers, bookings and hand-over."], ["Website automation", "/services/website-automation/", "Forms from your website answered the same way."], ["Database automation", "/services/database-automation/", "Every enquiry saved to one customer record."]]],
 ["See it in your kind of business", [["Medical practices", "/industries/medical-practices/", "Every new-patient enquiry confirmed within sixty seconds."], ["Law firms", "/industries/law-firms/", "Every enquiry confirmed within sixty seconds, then up to three reminders."], ["Tax advisers and accountants", "/industries/tax-advisers/", "Enquiries confirmed, documents requested, reminders sent."], ["Content creators", "/industries/content-creators/", "Welcome, nurture and upgrade sequences in your voice."]]],
-["Read more", [["Shared Inbox Triage That Never Misses", "/guide-regulated-inbox-triage/", "A guide for regulated professions."]]]
+["Read more", [["Speed to lead: why first response wins", "/guide-b2b-speed-to-lead/", "A guide to faster replies."]]]
 ]
 }
 },
@@ -516,7 +516,7 @@ limits: [
 next: [
 ["Goes well with", [["Email automation", "/services/email-automation/", "The same rules for your inbox: answers, follow-ups and drafts."], ["Website automation", "/services/website-automation/", "Forms and bookings from your website, handled like your chats."], ["Database automation", "/services/database-automation/", "Every chat and booking saved to one customer record."]]],
 ["See it in your kind of business", [["Restaurants", "/industries/restaurants/", "Table requests and questions answered during service."], ["Medical practices", "/industries/medical-practices/", "General questions answered. Records stay in your practice software."], ["Law firms", "/industries/law-firms/", "Enquiries sorted before they reach a lawyer."], ["Online shops", "/industries/online-shops/", "Parcel and order questions answered with the tracking link."]]],
-["Read more", [["Fast ecommerce support that converts shoppers", "/guide-ecommerce-support-speed/", "A guide for online shops."], ["AI first reply for law firms, tax, finance", "/guide-regulated-slow-first-reply/", "A guide for regulated professions."]]]
+["Read more", [["Speed to lead: why first response wins", "/guide-b2b-speed-to-lead/", "A guide to faster replies."], ["AI replies to comments and DMs in your voice", "/guide-reply-comments-dms-your-voice/", "A guide to replying in your voice."]]]
 ]
 }
 },
@@ -594,7 +594,7 @@ limits: [
 next: [
 ["Goes well with", [["Email automation", "/services/email-automation/", "Cart reminders, welcome and review emails in your voice."], ["Ad tracking automation", "/services/ad-tracking-automation/", "See which ad brought which order."], ["Database automation", "/services/database-automation/", "One customer list across every channel."]]],
 ["See it in your kind of business", [["Online shops", "/industries/online-shops/", "Orders, stock and messages kept in step across channels."]]],
-["Read more", [["Win Back Repeat Customers", "/guide-winback-repeat-customers/", "A guide for online shops."]]]
+["Read more", [["E-commerce repeat customers: AI follow-up", "/guide-ecommerce-repeat-customers/", "A guide for online shops."]]]
 ]
 }
 },
@@ -671,7 +671,7 @@ limits: [
 next: [
 ["Goes well with", [["E-commerce automation", "/services/ecommerce-automation/", "Once it sells, orders, stock and messages kept in step."], ["Email automation", "/services/email-automation/", "Cart reminders, welcome and review emails in your voice."], ["Ad tracking automation", "/services/ad-tracking-automation/", "See which ad brought which order."]]],
 ["See it in your kind of business", [["Online shops", "/industries/online-shops/", "A new shop built and connected, ready to sell."]]],
-["Read more", [["Day-one systems setup for solo operators", "/guide-day-one-systems-setup/", "A guide for new businesses."], ["Automation from day one", "/guide-launch-automation-day-one/", "A guide for new businesses."]]]
+["Read more", [["Automated Company Formation: What Founders Should Know", "/automated-company-formation-what-founders-should-know-before-they-start/", "A guide for new businesses."], ["New founder trap: launch your business without the chaos", "/blog-new-founder-launch-trap/", "A guide for new businesses."]]]
 ]
 }
 },
