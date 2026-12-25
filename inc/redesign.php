@@ -119,8 +119,8 @@ function anthropos_rd_route() {
 	$data = anthropos_rd_data();
 	$path = anthropos_rd_path();
 	if ( '' !== $path && isset( $data['redirects'][ $path ] ) ) {
-		// 302 on purpose: these targets may still change while the new site settles.
-		wp_safe_redirect( home_url( '/' . trim( (string) $data['redirects'][ $path ], '/' ) . '/' ), 302 );
+		// 301 since 25 Dec 2026: the site has settled, and a 302 kept these old URLs in Google's index.
+		wp_safe_redirect( home_url( '/' . trim( (string) $data['redirects'][ $path ], '/' ) . '/' ), 301, 'Anthropos' );
 		exit;
 	}
 	$cur = anthropos_rd_current();
