@@ -133,7 +133,7 @@ NOSITE
 ],
 start: ["email", "webauto", "ads"],
 others: [["tax", "Documents requested and chased for you, even in peak season."], ["clinic", "New-patient enquiries confirmed within a minute. Records stay in your practice software."]],
-read: [["Law Firm Lead Generation Automation", "/guide-law-firm-lead-generation-automation/", "A guide for law firms."], ["After-Hours Enquiries for Regulated Firms", "/guide-regulated-after-hours/", "A guide for regulated professions."]]
+read: [["Law Firm Lead Generation Automation", "/guide-law-firm-lead-generation-automation/", "A guide for law firms."], ["After-hours answering for law firms", "/guide-regulated-after-hours/", "A guide for law firms."]]
 },
 closeTitle: "See it on your own firm."
 },
@@ -444,7 +444,7 @@ notfit: [
 ],
 start: ["whatsapp", "web8", "ads"],
 others: [["clinic", "New-patient enquiries confirmed within a minute. Records stay in your practice software."], ["shop", "Orders, stock, ads and customer questions in one place, instead of six browser tabs."]],
-read: [["Automated review requests for small business", "/guide-automated-review-requests/", "A guide for small businesses."]]
+read: [["How to ask customers for Google reviews", "/guide-automated-review-requests/", "A guide for small businesses."]]
 },
 closeTitle: "See it on your own restaurant."
 }

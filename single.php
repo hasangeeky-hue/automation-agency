@@ -28,6 +28,9 @@ while ( have_posts() ) : the_post();
 		if ( $top_page && 'publish' !== $top_page->post_status ) { $top_page = null; }
 		if ( $seg_page )      { $svc_url = get_permalink( $seg_page ); }
 		elseif ( $top_page )  { $svc_url = get_permalink( $top_page ); }
+		elseif ( function_exists( 'anthropos_rd_data' ) && isset( anthropos_rd_data()['routes'][ 'industries/' . $cat->slug ] ) ) {
+			$svc_url = home_url( '/industries/' . $cat->slug . '/' ); // category named after an industry page
+		}
 		else {
 			// No page for this category: use it only if the theme redirects it somewhere real, else the services hub.
 			$try     = home_url( '/services/' . $cat->slug . '/' );
@@ -35,7 +38,7 @@ while ( have_posts() ) : the_post();
 		}
 		$svc_label = $cat->name;
 	}
-	if ( ! $svc_url ) { $svc_url = home_url( '/services/' ); $svc_label = 'our services'; }
+	if ( ! $svc_url ) { $svc_url = home_url( '/services/' ); $svc_label = 'Services'; }
 	// Link the final address, not one that answers 301 (old category pages were merged).
 	if ( function_exists( 'anthropos_seo_final_url' ) ) { $svc_url = anthropos_seo_final_url( $svc_url ); }
 
@@ -147,7 +150,7 @@ if ( count( $faq_items ) >= 2 ) {
 	<div class="art art-foot">
 		<?php if ( $related ) : ?>
 		<div class="related">
-			<div class="glh">Related guides <?php echo $cat ? 'for ' . esc_html( $cat->name ) : ''; ?></div>
+			<div class="glh">Related guides<?php echo $cat ? ': ' . esc_html( $cat->name ) : ''; ?></div>
 			<div class="rel-grid">
 				<?php foreach ( $related as $r ) :
 					$rc = get_the_category( $r->ID ); ?>
@@ -163,7 +166,7 @@ if ( count( $faq_items ) >= 2 ) {
 		<div class="glinks">
 			<div class="glh">Where this sits</div>
 			<div class="gl-row">
-				<a class="gl" href="<?php echo esc_url( $svc_url ); ?>"><b>Your service page</b>Automation Service for <?php echo esc_html( $svc_label ); ?>, see the full system</a>
+				<a class="gl" href="<?php echo esc_url( $svc_url ); ?>"><b>Your service page</b><?php echo esc_html( $svc_label ); ?>: see the full system</a>
 				<a class="gl" href="<?php echo esc_url( home_url( '/guides/' ) ); ?>"><b>The guide library</b>Every guide, filterable by business &amp; service</a>
 			</div>
 		</div>
@@ -176,11 +179,11 @@ if ( count( $faq_items ) >= 2 ) {
 		<?php endif; ?>
 
 		<div class="art-cta">
-			<h3>Want this working in your <?php echo esc_html( $cat ? $cat->name : 'business' ); ?>?</h3>
+			<h3>Want this working in your business?</h3>
 			<p>Book a free, no-obligation consultation, answer a few quick questions and we map exactly where you are losing clients, then show you the fix.</p>
 			<div class="art-cta-row">
 				<button type="button" class="btn btn-cta" data-open-consult>Book a free consultation</button>
-				<a class="btn btn-glass" href="<?php echo esc_url( $svc_url ); ?>">See the full system for <?php echo esc_html( $svc_label ); ?></a>
+				<a class="btn btn-glass" href="<?php echo esc_url( $svc_url ); ?>">See the full system</a>
 			</div>
 		</div>
 

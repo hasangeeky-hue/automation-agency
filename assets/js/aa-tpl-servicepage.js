@@ -210,7 +210,7 @@ limits: [
 next: [
 ["Goes well with", [["Website in under 8 hours", "/services/website-in-8-hours/", "If you need a new site first, live the same working day."], ["Email automation", "/services/email-automation/", "The same follow-up for messages that arrive by email."], ["Database automation", "/services/database-automation/", "Every form and booking saved to one customer record."]]],
 ["See it in your kind of business", [["Law firms", "/industries/law-firms/", "A case form that sorts each enquiry before it reaches you."], ["Tax advisers and accountants", "/industries/tax-advisers/", "An intake form that sorts each enquiry before it reaches you."], ["Content creators", "/industries/content-creators/", "Your lead magnet delivered the second someone signs up."], ["Marketing teams", "/industries/marketing-teams/", "Forms that send every lead to the right place."]]],
-["Read more", [["Quote Follow-Up Automation", "/guide-service-quote-follow-up/", "A guide for service businesses."], ["Speed to lead: why first response wins", "/guide-b2b-speed-to-lead/", "A guide to faster replies."]]]
+["Read more", [["How to follow up on a quote (with templates)", "/guide-service-quote-follow-up/", "A guide for service businesses."], ["Speed to lead: why first response wins", "/guide-b2b-speed-to-lead/", "A guide to faster replies."]]]
 ]
 }
 },

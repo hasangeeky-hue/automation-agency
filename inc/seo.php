@@ -579,3 +579,50 @@ function anthropos_seo_final_url( $url ) {
 	}
 	return '' === $path ? home_url( '/' ) : home_url( '/' . $path . '/' );
 }
+
+/**
+ * Runs once (approved 25 Dec 2026): each post category is named after the page its breadcrumb links to.
+ * Slugs stay, so no address changes. Two regulated posts move to a new Tax advisers category (its page lists them),
+ * and three multi-category posts get one category so the renames cannot reshuffle which one shows.
+ * Old names and old post categories are kept in option anthropos_seo_cats1_before for undo.
+ */
+function anthropos_seo_cats1_apply() {
+	if ( get_option( 'anthropos_seo_cats1' ) ) { return; }
+	$names = array(
+		'regulated-professionals' => 'Law firms',
+		'medical-professionals'   => 'Medical practices',
+		'ecommerce-retail'        => 'Online shops',
+		'service-professionals'   => 'Services',
+		'b2b-providers'           => 'Marketing teams',
+	);
+	$before = array( 'names' => array(), 'posts' => array() );
+	foreach ( $names as $slug => $name ) {
+		$t = get_term_by( 'slug', $slug, 'category' );
+		if ( ! $t ) { continue; }
+		$before['names'][ $slug ] = $t->name;
+		if ( $t->name !== $name ) { wp_update_term( $t->term_id, 'category', array( 'name' => $name, 'slug' => $slug ) ); }
+	}
+	$tax = get_term_by( 'slug', 'tax-advisers', 'category' );
+	if ( ! $tax ) {
+		$new = wp_insert_term( 'Tax advisers', 'category', array( 'slug' => 'tax-advisers' ) );
+		$tax = is_wp_error( $new ) ? null : get_term( $new['term_id'], 'category' );
+	}
+	$moves = array(
+		'guide-regulated-kyc-aml'       => 'tax-advisers',
+		'guide-regulated-data-rekeying' => 'tax-advisers',
+		'how-online-shops-automate-competitor-price-monitoring-without-a-full-time-analyst' => 'ecommerce-retail',
+		'pricefy-alternative-done-for-you-competitor-price-monitoring-that-follows-up-for-you' => 'ecommerce-retail',
+		'automated-company-formation-what-founders-should-know-before-they-start' => 'blog',
+	);
+	foreach ( $moves as $post_slug => $cat_slug ) {
+		$post = get_page_by_path( $post_slug, OBJECT, 'post' );
+		$cat  = get_term_by( 'slug', $cat_slug, 'category' );
+		if ( ! $post || ! $cat ) { continue; }
+		$before['posts'][ $post_slug ] = wp_get_post_categories( $post->ID );
+		wp_set_post_categories( $post->ID, array( (int) $cat->term_id ), false );
+		clean_post_cache( $post->ID );
+	}
+	update_option( 'anthropos_seo_cats1_before', $before, false );
+	update_option( 'anthropos_seo_cats1', gmdate( 'c' ), true );
+}
+add_action( 'init', 'anthropos_seo_cats1_apply', 30 );
