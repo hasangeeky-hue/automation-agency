@@ -47,7 +47,7 @@ function anthropos_seo_moved() {
 
 function anthropos_seo_redirect() {
 	if ( is_admin() || ! function_exists( 'anthropos_rd_path' ) ) { return; }
-	$moved = anthropos_seo_moved() + anthropos_seo_moved_posts() + anthropos_seo_moved_price();
+	$moved = anthropos_seo_moved() + anthropos_seo_moved_posts() + anthropos_seo_moved_price() + anthropos_seo_moved_p1();
 	$path  = anthropos_rd_path();
 	if ( '' !== $path && isset( $moved[ $path ] ) ) {
 		$to = '' === $moved[ $path ] ? home_url( '/' ) : home_url( '/' . $moved[ $path ] . '/' );
@@ -353,3 +353,70 @@ add_filter( 'pre_get_document_title', function ( $title ) {
 	}
 	return $title;
 }, 30 );
+
+/**
+ * Post batch P1 (approved 25 Dec 2026): 40 thin posts (under 450 words, at most 1 impression in 3 months,
+ * not indexed) move for good to the closest live page. List and reasons: anthropos-seo/research/audit/post-plan-2026-12-25.csv
+ */
+function anthropos_seo_moved_p1() {
+	return array(
+		'blog-247-monitoring-problems'                      => 'services/marketing-reports',
+		'blog-ai-bot-not-about-chatting'                    => 'services',
+		'blog-automation-around-your-strategy'              => 'services',
+		'blog-business-model-beats-tech'                    => 'services',
+		'blog-developer-cost-every-change'                  => 'services/database-automation',
+		'blog-ecommerce-agency-or-automate'                 => 'industries/online-shops',
+		'blog-freelance-late-invoices'                      => 'industries/marketing-teams',
+		'blog-how-ai-reduces-saas-dependency'               => 'services/database-automation',
+		'blog-instant-solution-not-ticket'                  => 'services',
+		'blog-is-automation-right-for-my-business'          => 'services',
+		'blog-is-automation-too-expensive-small-business'   => 'services',
+		'blog-is-your-data-safe-automated'                  => 'services',
+		'blog-one-dashboard-whole-business'                 => 'services/marketing-reports',
+		'blog-optimise-business-with-ai-meaning'            => 'services',
+		'blog-real-problems-with-automation'                => 'services',
+		'blog-saas-dashboard-caps-strategy'                 => 'services/database-automation',
+		'blog-sales-gap-margins-lose-customers'             => 'services',
+		'blog-seo-agent-vs-seo-saas-tool'                   => 'services/seo-automation',
+		'blog-small-leaks-that-add-up'                      => 'services',
+		'blog-train-model-then-scale'                       => 'services',
+		'blog-vibe-coding-vs-programmatic'                  => 'services',
+		'blog-why-owners-distrust-ai'                       => 'services',
+		'blog-will-ai-take-your-job-or-boring-parts'        => 'services',
+		'guide-30-day-automation-rollout'                   => 'services',
+		'guide-appointment-reminders-no-shows'              => 'industries/medical-practices',
+		'guide-automated-review-generation'                 => 'packs/get-found',
+		'guide-automated-seo-how-it-works'                  => 'services/seo-automation',
+		'guide-connecting-your-business-stack'              => 'services/database-automation',
+		'guide-cut-automation-running-costs'                => 'services',
+		'guide-freelancer-client-onboarding-automation'     => 'industries/marketing-teams',
+		'guide-lead-qualification-routing'                  => 'services',
+		'guide-marketing-manager-what-to-automate'          => 'industries/marketing-teams',
+		'guide-operations-audit-precise-business'           => 'services',
+		'guide-reading-your-automation-reports'             => 'services/marketing-reports',
+		'guide-reducing-saas-dependency'                    => 'services/database-automation',
+		'guide-scattered-customer-records-database'         => 'services/database-automation',
+		'guide-self-hosting-n8n-vps-safely'                 => 'services/database-automation',
+		'guide-social-ad-optimisation-ai-radar'             => 'services/ad-tracking-automation',
+		'guide-tax-consultant-client-onboarding'            => 'industries/tax-advisers',
+		'guide-win-back-re-engagement-automation'           => 'industries/online-shops',
+	);
+}
+
+/** Runs once: the 40 posts to draft, written straight to the database (see batch 2). Old status kept in post meta for undo. */
+function anthropos_seo_p1_apply() {
+	if ( get_option( 'anthropos_seo_p1' ) ) { return; }
+	global $wpdb;
+	$work = 0;
+	foreach ( array_keys( anthropos_seo_moved_p1() ) as $slug ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( ! $post || 'publish' !== $post->post_status ) { continue; }
+		if ( $work >= 20 ) { return; }
+		add_post_meta( $post->ID, '_anthropos_status_before_p1', 'publish', true );
+		$wpdb->update( $wpdb->posts, array( 'post_status' => 'draft' ), array( 'ID' => $post->ID ) );
+		clean_post_cache( $post->ID );
+		$work++;
+	}
+	update_option( 'anthropos_seo_p1', gmdate( 'c' ), true );
+}
+add_action( 'init', 'anthropos_seo_p1_apply', 27 );

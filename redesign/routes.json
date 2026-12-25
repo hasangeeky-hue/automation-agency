@@ -33,8 +33,8 @@
   "services/ai-search-visibility": {
    "file": "service-aiseo",
    "tpl": "servicepage",
-   "title": "AI search visibility for small businesses (AEO and GEO) | Anthropos Automation",
-   "desc": "Pages written so ChatGPT, Google AI Overviews and other AI answers can read, trust and quote your business, and a monthly check of which questions name you."
+   "title": "How to appear in ChatGPT and Google AI answers, done for you | Anthropos Automation",
+   "desc": "Want your business to appear in ChatGPT search and Google AI Overviews? We make your pages easy for AI to read and quote, and check every month which questions name you."
   },
   "services/website-rebuild": {
    "file": "service-rebuild",
@@ -45,8 +45,8 @@
   "services/ad-tracking-automation": {
    "file": "service-ads",
    "tpl": "servicepage",
-   "title": "Ad tracking for Google Ads and Meta Ads | Anthropos Automation",
-   "desc": "See which Google or Meta ad brought which customer. One plain report every Monday, every sale counted once, with read-only access to your ad accounts."
+   "title": "Google Ads and Meta conversion tracking, set up right | Anthropos Automation",
+   "desc": "Google Ads conversion tracking and Meta conversion tracking, set up correctly and checked every week, so you know which ad brought which customer."
   },
   "services/live-google-tracking": {
    "file": "service-google",
@@ -69,14 +69,14 @@
   "services/whatsapp-automation": {
    "file": "service-whatsapp",
    "tpl": "servicepage",
-   "title": "WhatsApp automation for small businesses | Anthropos Automation",
-   "desc": "An AI agent answers your business WhatsApp: common questions in seconds, bookings in the chat, reminders, and a hand-over to you when a person is needed."
+   "title": "WhatsApp Business automation for small businesses, done for you | Anthropos Automation",
+   "desc": "WhatsApp Business automation on the official platform: instant answers to common questions, bookings in the chat, reminders, and a person whenever one is needed."
   },
   "services/call-automation": {
    "file": "service-calls",
    "tpl": "servicepage",
-   "title": "Missed call automation for small businesses | Anthropos Automation",
-   "desc": "Every caller greeted with your hours and how to book, every missed caller answered by message within minutes, and every call on your dashboard."
+   "title": "Missed call text back for small businesses, set up for you | Anthropos Automation",
+   "desc": "Missed call text back, set up for you: every missed caller gets a text within minutes with how to book, and every call lands on one dashboard."
   },
   "services/ecommerce-automation": {
    "file": "service-ecom",
