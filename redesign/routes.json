@@ -111,26 +111,26 @@
   "industries/medical-practices": {
    "file": "industry-clinic",
    "tpl": "industrypage",
-   "title": "AI agents for medical practices | Anthropos Automation",
-   "desc": "Every new-patient enquiry confirmed within a minute and passed to your front desk. Records and booking stay in your practice software."
+   "title": "New patient inquiries answered for medical and dental practices | Anthropos Automation",
+   "desc": "Every new patient inquiry answered within a minute, general questions handled and reviews requested, for medical and dental practices. Patient records and booking stay in your software."
   },
   "industries/law-firms": {
    "file": "industry-law",
    "tpl": "industrypage",
-   "title": "AI agents for law firms and solo lawyers | Anthropos Automation",
-   "desc": "Every enquiry confirmed within a minute, sorted by matter and followed up. The agent never gives legal advice. You handle the expertise."
+   "title": "Law firm intake automation for small firms and solo lawyers | Anthropos Automation",
+   "desc": "Law firm intake automation: every new enquiry confirmed within a minute, sorted by matter and followed up, on the tools you already use. The legal advice stays with you."
   },
   "industries/online-shops": {
    "file": "industry-shop",
    "tpl": "industrypage",
-   "title": "AI agents for Shopify and online shops | Anthropos Automation",
-   "desc": "Orders and stock kept in step across Shopify, Amazon, eBay and TikTok Shop, with cart reminders and a weekly report on what each channel earned."
+   "title": "Shopify automation for small shops: carts, orders and reviews | Anthropos Automation",
+   "desc": "Shopify automation, set up for you: abandoned cart reminders, order status questions answered with the tracking link, review requests and stock kept in step across channels."
   },
   "industries/tax-advisers": {
    "file": "industry-tax",
    "tpl": "industrypage",
-   "title": "AI agents for tax advisers and accountants | Anthropos Automation",
-   "desc": "Enquiries confirmed, documents requested and polite reminders sent, even in peak season. The agent never gives tax advice. You handle the expertise."
+   "title": "CPA firm automation: client intake and tax document collection | Anthropos Automation",
+   "desc": "CPA and tax firm automation: new clients confirmed within a minute, document lists sent on sign-on and missing papers chased politely, so peak season runs without the chasing."
   },
   "industries/content-creators": {
    "file": "industry-creator",
